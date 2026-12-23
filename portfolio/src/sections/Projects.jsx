@@ -5,9 +5,6 @@ import Redefine from "../assets/Redefine.png";
 import Image_Editor from "../assets/Image_Editor.png";
 import snake_game from "../assets/snake_game.png";
 import Task_Organizer from "../assets/Task_Organizer.png";
-import Notes_project from "../assets/Notes_project.png";
-import Code_Reviewer from "../assets/Code-Reviewer.png";
-import Quiz from "../assets/Quiz_project.png";
 
 // Projects Section
 const Projects = () => {
@@ -34,7 +31,7 @@ const Projects = () => {
     },
     {
       id: 3,
-      image: Code_Reviewer,
+      image: "",
       title: "AI_Code_Reviewer",
       description:
         "An AI-powered full-stack code review tool that helps developers write cleaner, safer, and more efficient code. Simply paste your code and get an instant in-depth analysis covering bug detection with severity levels, performance & complexity insights, security vulnerabilities, testability review, and prioritized fix suggestions with before/after code examples.",
@@ -46,7 +43,7 @@ const Projects = () => {
     },
     {
       id: 8,
-      image: Quiz,
+      image: "",
       title: "The Mock Arena",
       description: "Quiz_App is a dark-themed, browser-based quiz platform built for MNC placement preparation. Simply select a subject, pick your difficulty level, and get 850+ curated MCQs covering DSA, Java OOP, Computer Networks, SQL, DBMS, Operating Systems, JavaScript, and React.js. Each answer gives instant feedback with a detailed explanation, your score is tracked live, and progress is saved automatically so you can resume anytime.",
       technologies: ["React.js","Gemini API", "Tailwind CSS", "Vercel", "localStorage API"],
@@ -81,7 +78,7 @@ const Projects = () => {
     },
     {
       id: 5,
-      image: Notes_project,
+      image: "",
       title: "Notes-App",
       description:
         "Notes App — A feature-rich frontend note-taking app built with React, Vite, and Tailwind CSS. Designed with a clean, dark-themed UI that adapts seamlessly across devices — offering a two-column layout on desktop and a tabbed interface on mobile. Core features include full CRUD operations, note pinning, real-time search and filtering, clipboard copy, and toast notifications for user feedback. A character counter in the editor adds a small but thoughtful touch to the overall experience.",

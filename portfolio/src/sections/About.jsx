@@ -39,7 +39,7 @@ const glows = [
       
       >
 
-        <motion.div className="relative w-[260px] h-[360px] mg:w-[360px] md:h-[320px] rounded overflow-hidden flex-shrink-0 shadow-2xl bg-gradient-to-br from-[#1cd8d2]/20 to-[#302b63]/20 border border-[#1cd8d2]/25"
+        <motion.div className="relative w-[260px] h-[360px] md:w-[360px] md:h-[320px] rounded overflow-hidden flex-shrink-0 shadow-2xl bg-gradient-to-br from-[#1cd8d2]/20 to-[#302b63]/20 border border-[#1cd8d2]/25"
 
         whileHover={{scale:1.05}}
         transition={{type:"spring" , stiffness:200 , damping:18}}

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import ParticlesBackground from "../components/ParticlesBackground";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
@@ -37,9 +37,12 @@ const Contact = () => {
     return !Object.keys(newErrors).length; // if len is 0 then return true(form is valid) else false
   };
 
+  const submitting = useRef(false);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateForm()) return;
+    if (submitting.current || !validateForm()) return;
+    submitting.current = true;
     setStatus("Sending...");
 
     try {
@@ -62,6 +65,8 @@ const Contact = () => {
     } catch (err) {
       console.log("EmailJS Error : ", err);
       setStatus("Something went wrong!");
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -104,7 +109,7 @@ const Contact = () => {
         whileInView={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6}}
         >
-          <h2 className="text-4xl font-bold mb-6 text-center text-transparent bg-clip-text bg-gradient-to-r from-[#1cd8d2] via[#00bf8f] to-[#1cd8d2]">Let's Work Together</h2>
+          <h2 className="text-4xl font-bold mb-6 text-center text-transparent bg-clip-text bg-gradient-to-r from-[#1cd8d2] via-[#00bf8f] to-[#1cd8d2]">Let's Work Together</h2>
 
           <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
 
@@ -162,7 +167,8 @@ const Contact = () => {
             </div>
 
             <motion.button 
-            type="submit" 
+            type="submit"
+            disabled={status === "Sending..."}
             className="mt-4 px-6 py-3 bg-cyan-500 hover:bg-cyan-400 rounded-md font-semibold transition duration-300 text-black"
             whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(34, 211, 238, 0.8)" }}
             whileTap={{ scale: 0.95 }}

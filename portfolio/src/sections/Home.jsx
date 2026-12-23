@@ -54,9 +54,9 @@ useEffect(()=>{
       <ParticlesBackground />
 
       <div className="absolute inset-0">
-        <div className="absolute -top-32 -left-32 w-[70vw] sm:w-[z-500vw] md:w-[40vw] h-[70vw] sm:h-[50vw] md:h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-gradient-to-r from-[#302b63] via-[#00bf8f] to-[#1cd8d2] opacity-30 sm:opacity-20 md:opacity-10 blur-[100px] sm:blur-[130px] md:blur-[150px] animate-pulse"></div>
+        <div className="absolute -top-32 -left-32 w-[70vw] sm:w-[50vw] md:w-[40vw] h-[70vw] sm:h-[50vw] md:h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-gradient-to-r from-[#302b63] via-[#00bf8f] to-[#1cd8d2] opacity-30 sm:opacity-20 md:opacity-10 blur-[100px] sm:blur-[130px] md:blur-[150px] animate-pulse"></div>
 
-        <div className="absolute bottom-0 right-0 w-[70vw] sm:w-[z-500vw] md:w-[40vw] h-[70vw] sm:h-[50vw] md:h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-gradient-to-r from-[#302b63] via-[#00bf8f] to-[#1cd8d2] opacity-30 sm:opacity-20 md:opacity-10 blur-[100px] sm:blur-[130px] md:blur-[150px] animate-pulse delay-500"></div>
+        <div className="absolute bottom-0 right-0 w-[70vw] sm:w-[50vw] md:w-[40vw] h-[70vw] sm:h-[50vw] md:h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-gradient-to-r from-[#302b63] via-[#00bf8f] to-[#1cd8d2] opacity-30 sm:opacity-20 md:opacity-10 blur-[100px] sm:blur-[130px] md:blur-[150px] animate-pulse delay-500"></div>
       </div>
 
       <div className="relative z-10 h-full w-full max-w-7xl mx-auto px-4 py-18 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
@@ -80,13 +80,13 @@ useEffect(()=>{
               ></span>
             </motion.div>
 
-            <motion.h2 className='text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#1cd8d2] via[#00bf8f] to-[#1cd8d2] drop-shadow-lg'
+            <motion.h2 className='text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#1cd8d2] via-[#00bf8f] to-[#1cd8d2] drop-shadow-lg'
             
              initial={{ opacity: 0, y: 40 }}
              animate={{ opacity: 1, y: 0 }}
              transition={{ duration:1 }}
 
-            >Hello, I'm <span className='text-white font-bold text-txl sm:text-7xl lg:text-8xl lg:whitespace-nowrap'>Ritesh Awadhiya  </span></motion.h2>
+            >Hello, I'm <span className='text-white font-bold text-xl sm:text-7xl lg:text-8xl lg:whitespace-nowrap'>Ritesh Awadhiya  </span></motion.h2>
 
             <motion.p 
              className='mt-6 text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0'
@@ -104,7 +104,7 @@ useEffect(()=>{
             transition={{ duration:0.8, delay: 0.8 }}
 
             >
-              <a href="#projects" className="px-6 py-3 rounded-full font-medium text-lg text-white bg-gradient-to-r from-[#1cd8d2] via-[#00a7a1] shadow-lg hover:scale-105 transition-all">View My Work</a>
+              <a href="#projects" className="px-6 py-3 rounded-full font-medium text-lg text-white bg-gradient-to-r from-[#1cd8d2] via-[#00a7a1] to-[#1cd8d2] shadow-lg hover:scale-105 transition-all">View My Work</a>
 
               <a href="/Ritesh_Awadhiya_.pdf" download className="px-6 py-3 rounded-full text-lg font-medium text-black bg-white hover:bg-gray-200 shadow-lg hover:scale-105 transition-all">My Resume</a>
             </motion.div>
