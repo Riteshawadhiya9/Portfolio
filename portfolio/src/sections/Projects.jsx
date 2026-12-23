@@ -1,117 +1,68 @@
 import React from "react";
 import ParticlesBackground from "../components/ParticlesBackground";
 import { motion } from "framer-motion";
-import Redefine from "../assets/Redefine.png";
-import Image_Editor from "../assets/Image_Editor.png";
-import snake_game from "../assets/snake_game.png";
-import Task_Organizer from "../assets/Task_Organizer.png";
+import ProjectPlaceholder from "../assets/project-placeholder.svg";
+
+// Replace a project's image with an imported screenshot when available.
+const projectsData = [
+  {
+    id: "ventureos",
+    image: ProjectPlaceholder,
+    title: "VentureOS",
+    description: "Project details coming soon.",
+    technologies: [],
+    links: { github: "https://github.com/Riteshawadhiya9/VentureOS" },
+  },
+  {
+    id: "videoxtract",
+    image: ProjectPlaceholder,
+    title: "VideoXtract",
+    description: "An AI video and audio assistant that transcribes uploaded media or YouTube content and supports summaries and retrieval-based Q&A.",
+    technologies: ["Python", "Streamlit", "LangChain", "Whisper", "Chroma"],
+    links: { github: "https://github.com/Riteshawadhiya9/VideoXtract----AI-Video-Assistant" },
+  },
+  {
+    id: "3d-gaming",
+    image: ProjectPlaceholder,
+    title: "3D Gaming Website",
+    description: "An interactive React website featuring animated sections, responsive layouts, and a background music player.",
+    technologies: ["React", "Vite", "Tailwind CSS"],
+    links: {
+      github: "https://github.com/Riteshawadhiya9/3D_Gaming_Website",
+      live: "https://redefine-gaming26.netlify.app/",
+    },
+  },
+  {
+    id: "krishiai",
+    image: ProjectPlaceholder,
+    title: "KrishiAI",
+    description: "An agriculture application for crop disease detection, localized weather information, and farm inventory tracking.",
+    technologies: ["React", "Firebase", "Gemini", "Tailwind CSS"],
+    links: {
+      github: "https://github.com/Riteshawadhiya9/Krishi-AI",
+      live: "https://krishi-ai-aman.vercel.app/",
+    },
+  },
+  {
+    id: "researchmind",
+    image: ProjectPlaceholder,
+    title: "ResearchMind",
+    description: "A multi-agent research assistant that searches and reads web sources, synthesizes reports, and critiques their quality.",
+    technologies: ["Python", "LangChain", "LangGraph", "Mistral", "Streamlit"],
+    links: { github: "https://github.com/Riteshawadhiya9/Multi-Agent-Research-Assistant" },
+  },
+  {
+    id: "cortexai",
+    image: ProjectPlaceholder,
+    title: "Cortex AI",
+    description: "Project details coming soon.",
+    technologies: [],
+    links: { github: "https://github.com/Riteshawadhiya9/CortexAI" },
+  },
+];
 
 // Projects Section
 const Projects = () => {
-  // Project Data - Fill in your own data here
-  const projectsData = [
-    {
-      id: 1,
-      image: Redefine,
-      title: "3D_Gaming_Website",
-      description:
-        "Experience an interactive 3D gaming platform showcasing next-generation web technologies. This project combines React.js for component management, Three.js for stunning 3D visualizations, GSAP for fluid animations, and Framer Motion for seamless UI transitions. Features include real-time 3D rendering, immersive gaming interfaces, responsive design with Tailwind CSS, and optimized performance with Vite. Perfect for gaming enthusiasts and developers exploring modern web3D capabilities.",
-      technologies: [
-        "React.js",
-        "Tailwind CSS",
-        "Three.js",
-        "GSAP",
-        "Vite",
-        "Framer Motion",
-      ],
-      links: {
-        github: "https://github.com/Riteshawadhiya9/3D_Gaming_Website",
-        live: "https://redefine-gaming26.netlify.app/",
-      },
-    },
-    {
-      id: 3,
-      image: "",
-      title: "AI_Code_Reviewer",
-      description:
-        "An AI-powered full-stack code review tool that helps developers write cleaner, safer, and more efficient code. Simply paste your code and get an instant in-depth analysis covering bug detection with severity levels, performance & complexity insights, security vulnerabilities, testability review, and prioritized fix suggestions with before/after code examples.",
-      technologies: ["React.js", "Node.js", "Express.js", "Gemini API"],
-      links: {
-        github: "https://github.com/Riteshawadhiya9/Code_Reviewer",
-        live: "",
-      },
-    },
-    {
-      id: 8,
-      image: "",
-      title: "The Mock Arena",
-      description: "Quiz_App is a dark-themed, browser-based quiz platform built for MNC placement preparation. Simply select a subject, pick your difficulty level, and get 850+ curated MCQs covering DSA, Java OOP, Computer Networks, SQL, DBMS, Operating Systems, JavaScript, and React.js. Each answer gives instant feedback with a detailed explanation, your score is tracked live, and progress is saved automatically so you can resume anytime.",
-      technologies: ["React.js","Gemini API", "Tailwind CSS", "Vercel", "localStorage API"],
-      links: {
-        github: "https://github.com/Riteshawadhiya9/Quiz_App",
-        live: "https://quiz-app-six-eta-30.vercel.app/",
-      },
-    },
-    {
-      id: 2,
-      image: Image_Editor,
-      title: "Image_Editor",
-      description:
-        "Image Editor is a browser-based photo editing tool that allows users to upload and enhance images with adjustable filters for brightness, contrast, saturation, hue, blur, grayscale, and sepia effects. It includes preset filters for quick stylization, offers full undo/redo functionality, and provides real-time previews of all adjustments. Built with vanilla JavaScript for offline use, it enables instant image downloads while displaying file information like dimensions and size.",
-      technologies: ["HTML", "CSS", "JavaScript"],
-      links: {
-        github: "https://github.com/Riteshawadhiya9/Image-Editor",
-        live: "https://image-editor26.netlify.app/",
-      },
-    },
-    {
-      id: 4,
-      image: snake_game,
-      title: "Snake_Game",
-      description:
-        "A classic Snake Game built with vanilla JavaScript where players control a snake to consume food and grow longer. Features include wall and self-collision detection, progressive difficulty, spacebar pause, high score persistence, and arrow key controls with a direction queue system. The game features smooth animations, responsive controls, and a clean, modern UI.",
-      technologies: ["HTML", "CSS", "JavaScript"],
-      links: {
-        github: "https://github.com/Riteshawadhiya9/Snake_Game",
-        live: "https://snakeio26.netlify.app/",
-      },
-    },
-    {
-      id: 5,
-      image: "",
-      title: "Notes-App",
-      description:
-        "Notes App — A feature-rich frontend note-taking app built with React, Vite, and Tailwind CSS. Designed with a clean, dark-themed UI that adapts seamlessly across devices — offering a two-column layout on desktop and a tabbed interface on mobile. Core features include full CRUD operations, note pinning, real-time search and filtering, clipboard copy, and toast notifications for user feedback. A character counter in the editor adds a small but thoughtful touch to the overall experience.",
-      technologies: ["HTML", "CSS", "JavaScript"],
-      links: {
-        github: "https://github.com/Riteshawadhiya9/Notes_Project",
-        live: "https://notes-project-43.vercel.app/",
-      },
-    },
-    {
-      id: 6,
-      image: "",
-      title: "",
-      description: "",
-      technologies: [],
-      links: {
-        github: "",
-        live: "",
-      },
-    },
-    {
-      id: 7,
-      image: "",
-      title: "",
-      description: "",
-      technologies: [],
-      links: {
-        github: "",
-        live: "",
-      },
-    },
-  ];
-
   return (
     <section
       id="projects"
@@ -209,7 +160,8 @@ const ProjectCard = ({
         {image ? (
           <motion.img
             src={image}
-            alt={title}
+            alt={image === ProjectPlaceholder ? "Screenshot coming soon" : title}
+            loading="lazy"
             className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
             initial={{ scale: 1 }}
           />
