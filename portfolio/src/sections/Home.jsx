@@ -25,7 +25,7 @@ const glowVarient = {
 }
 
 const Home = () => {
-  const roles = useMemo(() => ["MERN Stack Developer", "Web Developer","Competitive Programmer", "Tech Enthusiast", "Generative AI Enthusiast"], []);
+  const roles = useMemo(() => ["Full-Stack AI Engineer", "Generative AI Enthusiast", "RAG Developer", "AI Engineering Student", "Full-Stack Developer"], []);
 
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);

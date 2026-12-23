@@ -6,9 +6,9 @@ import me from '../assets/me.jpg'
 const About = () => {
 
  const stats = [
-  {label : "Experience", value : "Fresher"},
-  {label : "Specialization", value : "Full Stack "},
-  {label : "Focus", value : "Building Scalable Web Applications"},
+  {label : "Education", value : "Final-year B.Tech"},
+  {label : "Specialization", value : "CSE (AI & ML)"},
+  {label : "Focus", value : "Full-Stack AI Engineering"},
  ] 
 
 const glows = [
@@ -52,10 +52,10 @@ const glows = [
 
           <h2 className='text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-[#1cd8d2] via-[#00bf8f] to-[#1cd8d2]'>Ritesh Awadhiya</h2>
 
-          <p className='font-semibold mt-2 text-lg sm:text-xl text-white/90'>Full-Stack Developer</p>
+          <p className='font-semibold mt-2 text-lg sm:text-xl text-white/90'>Full-Stack AI Engineer</p>
 
           <p className='text-lg text-gray-300 mt-4 leading-relaxed text-base sm:text-lg max-w-2xl md:max-w-3xl mx-auto md:mx-0'>
-            I build scalable, modern applications with a strong focus on clean architecture, performance, and delightful UX. My toolkit spans Java, React, Node.js, MongoDB, and Tailwind CSS - bringing ideas to life with smooth APIs and pixel-perfect interfaces.
+            I build full-stack applications with a focus on clean architecture, reliable APIs, and thoughtful user experiences. I’m especially interested in applying Generative AI and retrieval-augmented generation to practical problems.
           </p>
 
         <div className='mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4 max-w-xl text-center '>
@@ -97,9 +97,9 @@ const glows = [
         <div className='flex flex-col gap-8 text-center'>
         <h3 className='text-3xl sm:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#1cd8d2] via-[#00bf8f] to-[#1cd8d2]'>About Me</h3>
 
-        <p className='text-gray-300 leading-relaxed text-base sm:text-lg md:text-xl max-w-6xl mx-auto'>I'm a Software Developer and Tech Enthusiast who loves crafting performant, user-centric web experiences. I focus on blending clean UI design with solid engineering - building fast, reliable, and accessible web applications.</p>
+        <p className='text-gray-300 leading-relaxed text-base sm:text-lg md:text-xl max-w-6xl mx-auto'>I’m a final-year B.Tech Computer Science and Engineering student specializing in AI & ML. My work brings together frontend development, backend engineering, and AI-powered workflows.</p>
 
-        <p className='text-gray-300 leading-relaxed text-base sm:text-lg md:text-xl max-w-6xl mx-auto'>I love turning creative ideas into scalable, user-friendly products that make a real impact. My mission is to build solutions that are beautiful, efficient, and meaningful.</p>
+        <p className='text-gray-300 leading-relaxed text-base sm:text-lg md:text-xl max-w-6xl mx-auto'>I enjoy exploring how retrieval-augmented generation and modern AI tools can make applications more useful, while keeping their interfaces accessible and responsive.</p>
 
         <p className='text-gray-300 leading-relaxed text-base sm:text-lg md:text-xl max-w-6xl mx-auto'>I love representing my team, leading them, guiding students and juniors, and helping them grow.</p>
         </div>
