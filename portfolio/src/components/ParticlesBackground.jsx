@@ -1,15 +1,18 @@
 import React, { useEffect } from 'react'
 import { useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 
 
 
 const ParticlesBackground = () => {
 
 const canvasRef = useRef(null);
+const reducedMotion = useReducedMotion();
 
 useEffect(()=>{
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
+    if (!ctx || reducedMotion) return;
 
     let particles = []
     const particleCount = 60;
@@ -85,7 +88,7 @@ useEffect(()=>{
         window.removeEventListener('resize', handleResize);
     }
 
-},[])
+},[reducedMotion])
 
   return (
    <canvas ref={canvasRef} className='fixed top-0 left-0 pointer-events-none z-0'

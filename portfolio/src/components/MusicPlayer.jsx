@@ -131,7 +131,7 @@ const MusicPlayer = () => {
         crossOrigin="anonymous"
       />
 
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="music-player-control fixed z-50">
         {/* Instruction Text */}
         {showInstruction && (
           <div className="text-xs text-white mb-2 text-right font-semibold opacity-80 animate-pulse">
@@ -163,14 +163,16 @@ const MusicPlayer = () => {
         </div>
 
         {/* Progress bar indicator */}
+        <div className="mt-2 h-1">
         {duration > 0 && (
-          <div className="mt-2 w-14 h-1 bg-gray-600 rounded-full overflow-hidden">
+          <div className="w-14 h-1 bg-gray-600 rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-pink-500 to-blue-500 transition-all duration-100"
               style={{width: `${(currentTime / duration) * 100}%`}}
             />
           </div>
         )}
+        </div>
       </div>
     </>
   );

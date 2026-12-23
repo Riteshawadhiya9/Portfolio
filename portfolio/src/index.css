@@ -13,3 +13,81 @@ h1, h2{
         background: linear-gradient(-45deg, #302b63, #00bf8f, #1cd8d2);
     }
 }
+/* Hover lighting is limited to devices with a fine, hovering pointer. */
+.card-glow {
+  position: relative;
+}
+
+.project-motion-surface {
+  height: 100%;
+  border-radius: 0.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: radial-gradient(
+      280px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      rgba(103, 232, 249, 0.95),
+      rgba(34, 211, 238, 0.3) 45%,
+      transparent 75%
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .card-glow:hover::after,
+  .card-glow:focus-within::after {
+    opacity: 1;
+  }
+
+  .project-motion-surface {
+    transition: transform 180ms ease-out, box-shadow 220ms ease;
+  }
+
+  .project-motion-surface:hover {
+    transform: perspective(900px) translateY(-6px)
+      rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    box-shadow: 0 12px 30px rgba(6, 182, 212, 0.18);
+  }
+
+  .project-motion-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(34, 211, 238, 0.13),
+      transparent 75%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .project-motion-surface:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor {
+    display: none;
+  }
+}

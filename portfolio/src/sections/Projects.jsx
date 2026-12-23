@@ -1,6 +1,7 @@
 import React from "react";
 import ParticlesBackground from "../components/ParticlesBackground";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import ProjectMotionSurface from "../components/ProjectMotionSurface";
 import ProjectPlaceholder from "../assets/project-placeholder.svg";
 
 // Replace a project's image with an imported screenshot when available.
@@ -9,15 +10,15 @@ const projectsData = [
     id: "ventureos",
     image: ProjectPlaceholder,
     title: "VentureOS",
-    description: "Project details coming soon.",
-    technologies: [],
+    description: "A full-stack startup ecosystem connecting founders, investors, mentors and talent. It includes role-based dashboards, startup discovery, recruitment workflows, secure document sharing and permission-aware AI knowledge retrieval.",
+    technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     links: { github: "https://github.com/Riteshawadhiya9/VentureOS" },
   },
   {
     id: "videoxtract",
     image: ProjectPlaceholder,
     title: "VideoXtract",
-    description: "An AI video and audio assistant that transcribes uploaded media or YouTube content and supports summaries and retrieval-based Q&A.",
+    description: "An AI-powered video and audio analysis platform that transforms YouTube videos and uploaded media into searchable knowledge. It uses Whisper for transcription, Mistral for summarization and RAG with ChromaDB for context-aware Q&A, action item extraction and semantic search.",
     technologies: ["Python", "Streamlit", "LangChain", "Whisper", "Chroma"],
     links: { github: "https://github.com/Riteshawadhiya9/VideoXtract----AI-Video-Assistant" },
   },
@@ -25,7 +26,7 @@ const projectsData = [
     id: "3d-gaming",
     image: ProjectPlaceholder,
     title: "3D Gaming Website",
-    description: "An interactive React website featuring animated sections, responsive layouts, and a background music player.",
+    description: "An interactive gaming-themed web experience built with React and Vite. It features animated sections, responsive layouts, glowing visual effects and an integrated music player with playback controls and song switching.",
     technologies: ["React", "Vite", "Tailwind CSS"],
     links: {
       github: "https://github.com/Riteshawadhiya9/3D_Gaming_Website",
@@ -36,7 +37,7 @@ const projectsData = [
     id: "krishiai",
     image: ProjectPlaceholder,
     title: "KrishiAI",
-    description: "An agriculture application for crop disease detection, localized weather information, and farm inventory tracking.",
+    description: "An AI-powered agriculture platform designed to help farmers identify crop diseases, access localized weather information and manage farm inventories. It integrates Gemini AI, multilingual voice assistance and Firebase authentication with an interactive 3D interface.",
     technologies: ["React", "Firebase", "Gemini", "Tailwind CSS"],
     links: {
       github: "https://github.com/Riteshawadhiya9/Krishi-AI",
@@ -47,7 +48,7 @@ const projectsData = [
     id: "researchmind",
     image: ProjectPlaceholder,
     title: "ResearchMind",
-    description: "A multi-agent research assistant that searches and reads web sources, synthesizes reports, and critiques their quality.",
+    description: "A multi-agent AI research assistant that automates web research through specialized search, reader, writer and critic workflows. It uses Mistral and Tavily to gather information, generate structured reports with sources and evaluate report quality through a Streamlit interface.",
     technologies: ["Python", "LangChain", "LangGraph", "Mistral", "Streamlit"],
     links: { github: "https://github.com/Riteshawadhiya9/Multi-Agent-Research-Assistant" },
   },
@@ -55,14 +56,16 @@ const projectsData = [
     id: "cortexai",
     image: ProjectPlaceholder,
     title: "Cortex AI",
-    description: "Project details coming soon.",
-    technologies: [],
+    description: "An AI learning platform with an interactive assistant interface, notes, flashcards, quizzes, revision planning and knowledge visualization. Its frontend helps students organize learning activities through a responsive dashboard built with Next.js, TypeScript and Tailwind CSS.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
     links: { github: "https://github.com/Riteshawadhiya9/CortexAI" },
   },
 ];
 
 // Projects Section
 const Projects = () => {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section
       id="projects"
@@ -82,9 +85,9 @@ const Projects = () => {
         <div className="text-center mb-20">
           <motion.h2
             className="text-4xl sm:text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#1cd8d2] via-[#00bf8f] to-[#1cd8d2] mb-10"
-            initial={{ opacity: 0, y: -30 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.45 }}
             viewport={{ once: false }}
           >
             Projects
@@ -99,24 +102,19 @@ const Projects = () => {
         </div>
 
         {/* Projects Grid - Responsive */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:auto-rows-fr lg:grid-cols-3 gap-6 justify-items-center w-full">
           {projectsData
             .filter((project) => project.title)
             .map((project, index) => (
               <motion.div
                 key={project.id}
                 className="w-full"
-                style={{ minHeight: "480px" }}
-                initial={{ opacity: 0, y: 30, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                viewport={{ once: false }}
+                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: reducedMotion ? 0 : (index % 3) * 0.07 }}
+                viewport={{ once: true, amount: 0.1 }}
               >
-                <motion.div
-                  whileHover={{ boxShadow: "0 0 30px rgba(28, 216, 210, 0.4)" }}
-                  className="h-full"
-                >
+                <ProjectMotionSurface>
                   <ProjectCard
                     image={project.image}
                     title={project.title}
@@ -125,7 +123,7 @@ const Projects = () => {
                     links={project.links}
                     number={index + 1}
                   />
-                </motion.div>
+                </ProjectMotionSurface>
               </motion.div>
             ))}
         </div>
@@ -182,7 +180,7 @@ const ProjectCard = ({
       <div className="p-6 flex flex-col flex-grow">
         {/* Title */}
         <motion.h3
-          className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400 mb-2 line-clamp-2"
+          className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400 mb-2"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
@@ -192,7 +190,7 @@ const ProjectCard = ({
 
         {/* Description */}
         <motion.p
-          className="text-gray-300 text-xs leading-relaxed mb-3 flex-grow overflow-hidden line-clamp-4"
+          className="text-gray-300 text-sm leading-relaxed mb-3 flex-grow"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
@@ -202,13 +200,13 @@ const ProjectCard = ({
 
         {/* Technologies */}
         <motion.div
-          className="mb-3 flex flex-wrap gap-1"
+          className="mb-3 flex flex-wrap content-start gap-1 md:min-h-10"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
           {technologies && technologies.length > 0 ? (
-            technologies.slice(0, 4).map((tech, index) => (
+            technologies.map((tech, index) => (
               <motion.span
                 key={index}
                 className="px-2 py-0.5 bg-gradient-to-r from-cyan-500/20 to-teal-500/20 border border-cyan-400/40 rounded-full text-xs font-medium text-cyan-300 hover:border-cyan-300 hover:bg-cyan-500/30 transition-all"
@@ -218,9 +216,7 @@ const ProjectCard = ({
               </motion.span>
             ))
           ) : (
-            <span className="px-2 py-0.5 bg-slate-700/50 border border-slate-600 rounded-full text-xs text-slate-500">
-              [Tech]
-            </span>
+            null
           )}
         </motion.div>
 

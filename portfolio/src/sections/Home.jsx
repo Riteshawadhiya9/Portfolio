@@ -3,6 +3,7 @@ import ParticlesBackground from "../components/ParticlesBackground";
 import { motion, scale, transform } from "framer-motion";
 import { useMemo } from "react";
 import { FaGithub, FaXTwitter, FaLinkedin } from 'react-icons/fa6'
+import { SiGmail } from 'react-icons/si'
 import { CustomDiscord, CustomInstagram, CustomTiktok, CustomPortfolio, CustomEmail } from '../components/icons/CustomSocialIcons'
 import avator from "../assets/avator.png";
 
@@ -12,6 +13,7 @@ const social = [
   { Icon: FaLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/ritesh-awadhiya-ba97a23a2/" },
   { Icon: FaGithub, label: "GitHub", href: "https://github.com/Riteshawadhiya9" },
   { Icon: CustomPortfolio, label: "Portfolio", href: "https://codolio.com/profile/Riteshawadhiya" },
+  { Icon: SiGmail, label: "Email Ritesh", href: "mailto:ritesh26.dev@gmail.com" },
 ]
 
 const glowVarient = {
@@ -49,7 +51,7 @@ useEffect(()=>{
   return (
     <section
       id="home"
-      className="w-full h-screen relative bg-black overflow-hidden"
+      className="w-full min-h-screen relative bg-black overflow-hidden"
     >
       <ParticlesBackground />
 
@@ -59,9 +61,9 @@ useEffect(()=>{
         <div className="absolute bottom-0 right-0 w-[70vw] sm:w-[50vw] md:w-[40vw] h-[70vw] sm:h-[50vw] md:h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-gradient-to-r from-[#302b63] via-[#00bf8f] to-[#1cd8d2] opacity-30 sm:opacity-20 md:opacity-10 blur-[100px] sm:blur-[130px] md:blur-[150px] animate-pulse delay-500"></div>
       </div>
 
-      <div className="relative z-10 h-full w-full max-w-7xl mx-auto px-4 py-18 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
+      <div className="relative z-10 min-h-screen w-full max-w-7xl mx-auto px-4 sm:px-8 py-24 grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12">
 
-        <div className="flex flex-col justify-center h-full text-center lg:text-left relative lg:pr-8">
+        <div className="flex flex-col justify-center min-w-0 text-center lg:text-left relative">
 
           <div className="w-full mx-auto lg:mx-0 max-w-[48rem]">
             <motion.div 
@@ -86,7 +88,7 @@ useEffect(()=>{
              animate={{ opacity: 1, y: 0 }}
              transition={{ duration:1 }}
 
-            >Hello, I'm <span className='text-white font-bold text-xl sm:text-7xl lg:text-8xl lg:whitespace-nowrap'>Ritesh Awadhiya  </span></motion.h2>
+            >Hello, I'm <span className='text-white font-bold text-4xl sm:text-5xl xl:text-7xl'>Ritesh Awadhiya  </span></motion.h2>
 
             <motion.p 
              className='mt-6 text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0'
@@ -94,7 +96,7 @@ useEffect(()=>{
              animate={{ opacity: 1, y: 0 }}
              transition={{ duration:0.8, delay: 0.5 }}
             >
-              I turn complex ideas into seamless, high-impact web experiences — building modern, scalable, and lightning-fast applications that make a difference.
+              Final-year B.Tech CSE (AI & ML) student and Full-Stack AI Engineer building modern web applications, intelligent AI systems and automation workflows using full-stack development and Generative AI.
             </motion.p>
 
             <motion.div className='mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6'
@@ -114,7 +116,8 @@ useEffect(()=>{
                 <motion.a 
                 href={href}
                 key={label}
-                target="_blank"
+                target={href.startsWith('mailto:') ? undefined : "_blank"}
+                title={label === 'Email Ritesh' ? 'Email Ritesh' : undefined}
                 aria-label={label}
                 rel="noopener noreferrer"
                 variants={glowVarient}
@@ -134,7 +137,7 @@ useEffect(()=>{
         </div>
 
 
-        <div className="relative hidden lg:block lg:pl-8">
+        <div className="relative hidden lg:flex items-center justify-center min-w-0">
 
           {/* <div
           className='absolute top-1/2 -translate-y-1/2 pointer-events-none'
@@ -148,9 +151,9 @@ useEffect(()=>{
 
           <motion.img src={avator} alt="Ritesh_Awadhiya" 
           
-          className='absolute top-1/2 -translate-y-1/2 object-contain select-none pointer-events-none'
+          className='w-full object-contain select-none pointer-events-none'
           style = {{
-            right : '-30px' , width : "min(45vw, 780px)" , maxHeight :"90vh"
+            maxWidth: "600px", maxHeight: "75vh"
           }}
 
           initial={{ opacity: 0, y: 40 , scale : 0.98}}

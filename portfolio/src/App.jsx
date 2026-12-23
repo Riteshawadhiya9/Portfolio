@@ -12,6 +12,8 @@ import ParticlesBackground from './components/ParticlesBackground'
 import CustomCursor from './components/CustomCursor'
 import IntroAnimation from './components/IntroAnimation'
 import MusicPlayer from './components/MusicPlayer'
+import RiteshAssistant from './components/RiteshAssistant'
+import ShootingStars from './components/ShootingStars'
 import { useState } from 'react'
 
 const App = () => {
@@ -28,7 +30,9 @@ const App = () => {
     <div className='relative gradient text-white'>
 
     <CustomCursor/>
+    <ShootingStars/>
     <MusicPlayer/>
+    <RiteshAssistant/>
     <ParticlesBackground/>
 
      <Navbar/>

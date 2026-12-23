@@ -6,9 +6,10 @@ import { LuDatabase } from 'react-icons/lu'
 import { BiLogoTypescript } from 'react-icons/bi'
 import { RiTailwindCssFill } from 'react-icons/ri'
 import { GrMysql } from 'react-icons/gr'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 const Skills = () => {
+  const reducedMotion = useReducedMotion()
 
   const skills = [
     { icon: <FaJava />, name: "java", color: "#F8A623" },
@@ -60,11 +61,12 @@ const Skills = () => {
         {skills.map((skill, index) => (
           <motion.div
             key={index}
-            className='flex flex-col items-center justify-center p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl bg-slate-900 border border-cyan-500/30 hover:border-cyan-400/60 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/20'
-            initial={{ opacity: 0, y: 20 }}
+            className='card-glow flex flex-col items-center justify-center p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl bg-slate-900 border border-cyan-500/30 hover:border-cyan-400/60 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/20'
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: index * 0.02 }}
-            whileHover={{ y: -5 }}
+            transition={{ duration: 0.4, delay: reducedMotion ? 0 : (index % 6) * 0.045 }}
+            viewport={{ once: true, amount: 0.15 }}
+            whileHover={reducedMotion ? undefined : { y: -5 }}
           >
             <div className='text-3xl sm:text-4xl md:text-5xl mb-2 sm:mb-3' style={{ color: skill.color }}>
               {skill.icon}

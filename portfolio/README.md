@@ -3,6 +3,7 @@
 # ✦ Ritesh Awadhiya — Portfolio
 
 **A modern, immersive personal portfolio built with React + Vite.**  
+The optional [Ritesh AI Assistant](server/assistant/README.md) runs in local FAQ mode by default.
 Animated intro, ambient particles, a floating music player, fluid Framer Motion transitions, and a live contact form — all in a single dark-themed, responsive site.
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&style=flat-square)](https://react.dev/)
