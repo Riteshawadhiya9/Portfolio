@@ -1,7 +1,8 @@
 import React from 'react'
 import ParticlesBackground from '../components/ParticlesBackground'
 import { FaJava, FaHtml5, FaCss3, FaJs, FaReact, FaNodeJs, FaGitAlt , FaPython } from 'react-icons/fa'
-import { SiMongodb } from 'react-icons/si'
+import { SiMongodb, SiNextdotjs, SiExpress, SiSupabase, SiLangchain, SiLanggraph } from 'react-icons/si'
+import { LuDatabase } from 'react-icons/lu'
 import { BiLogoTypescript } from 'react-icons/bi'
 import { RiTailwindCssFill } from 'react-icons/ri'
 import { GrMysql } from 'react-icons/gr'
@@ -22,6 +23,12 @@ const Skills = () => {
     { icon: <RiTailwindCssFill />, name: "tailwindcss", color: "#06B6D4" },
     { icon: <FaPython />, name: "python", color: "#3776AB" },
     { icon: <GrMysql />, name: "mysql", color: "#00758F" },
+    { icon: <SiNextdotjs />, name: "Next.js", color: "#FFFFFF" },
+    { icon: <SiExpress />, name: "Express.js", color: "#FFFFFF" },
+    { icon: <SiSupabase />, name: "Supabase", color: "#3ECF8E" },
+    { icon: <SiLangchain />, name: "LangChain", color: "#7CC9A7" },
+    { icon: <LuDatabase />, name: "RAG", color: "#38BDF8" },
+    { icon: <SiLanggraph />, name: "LangGraph", color: "#A78BFA" },
 
   ]
   return (
