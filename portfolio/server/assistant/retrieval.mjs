@@ -31,7 +31,7 @@ export function retrieve(question, history = []) {
   }
   const direct = score(question)
   if (direct.length) return direct.slice(0, 2).map(({ doc }) => doc)
-  if (/^(tell me more|more|why|how does it work|what about it|and what about .+|what about .+|aur batao|uske baare mein)\\??$/i.test(question.trim())) {
+  if (/^(tell me more|more|why|how does it work|what about it|and what about .+|what about .+|aur batao|uske baare mein)\??$/i.test(question.trim())) {
     for (const turn of [...turns].reverse()) {
       if (turn.role !== 'user') continue
       const prior = score(turn.text).slice(0, 1).map(({ doc }) => doc)
