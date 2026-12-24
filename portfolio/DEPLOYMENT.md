@@ -22,6 +22,8 @@ Groq and Mistral are excluded by the Vercel adapter. Production ignores `ASSISTA
 
 ## Cost and abuse controls
 
+For temporary Vercel troubleshooting, set `AI_DIAGNOSTICS=true` in the Preview environment and create a new deployment. Function logs contain configuration booleans, provider names, status codes, timing and fixed quota reason codes. They exclude keys, user questions, answers and raw error messages. Remove the flag after diagnosis and redeploy.
+
 OpenRouter requests use a free model identifier, zero prompt/completion/request price ceilings and disabled provider fallbacks. Gemini has no per-request price ceiling in this integration. Verify the Google project is on the free tier with billing disabled, and verify OpenRouter has no paid routing or automatic top-ups. Provider eligibility and pricing can change. The application cannot verify account billing settings or guarantee ₹0. Hosting usage may also incur costs.
 
 The handler limits requests to 12 per visitor and 120 per minute per process, bounds request size and output, and falls back to local answers when providers fail. The production adapter reserves each outbound attempt against a shared UTC-day Redis counter. Missing credentials, quota exhaustion or a Redis failure prevent external calls. The default shared limit is 30 attempts per day, configurable with `AI_DAILY_REQUEST_LIMIT`. Cooldowns and incoming limits remain per instance. Configure a Vercel firewall rate rule for `/api/chat` before public release. A firewall rate rule alone is not a global spending cap. Verify hosting and Redis plan limits and spend controls in their dashboards. Redis requests and hosting usage can themselves incur costs.

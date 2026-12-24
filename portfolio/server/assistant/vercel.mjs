@@ -1,5 +1,5 @@
 import { createChatHandler } from './api.mjs'
-import { createProviderEngine } from './providers.mjs'
+import { configuredProviders, createProviderEngine } from './providers.mjs'
 
 export const PRODUCTION_ORIGIN = 'https://www.riteshawadhiya.me'
 
@@ -26,20 +26,27 @@ redis.call('INCR', KEYS[1])
 redis.call('EXPIRE', KEYS[1], 172800)
 return 1`
 
-export function createSharedQuota(env, fetcher = fetch) {
+export function createSharedQuota(env, fetcher = fetch, report = () => {}) {
+  const denied = event => { try { report({ event }) } catch { /* Ignore logging failures. */ } return false }
   let url
-  try { url = new URL(env.ASSISTANT_QUOTA_REDIS_URL) } catch { return async () => false }
-  if (url.protocol !== 'https:' || !url.hostname.endsWith('.upstash.io') || !env.ASSISTANT_QUOTA_REDIS_TOKEN?.trim()) {
-    return async () => false
-  }
+  if (!env.ASSISTANT_QUOTA_REDIS_URL?.trim()) return async () => denied('quota_url_missing')
+  try { url = new URL(env.ASSISTANT_QUOTA_REDIS_URL) } catch { return async () => denied('quota_url_invalid') }
+  if (url.protocol !== 'https:' || !url.hostname.endsWith('.upstash.io')) return async () => denied('quota_url_invalid')
+  if (!env.ASSISTANT_QUOTA_REDIS_TOKEN?.trim()) return async () => denied('quota_token_missing')
   return async ({ limit, today }) => {
-    const response = await fetcher(url.origin, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(2000),
-      headers: { Authorization: 'Bearer ' + env.ASSISTANT_QUOTA_REDIS_TOKEN, 'Content-Type': 'application/json' },
-      body: JSON.stringify(['EVAL', reserveScript, '1', 'portfolio:assistant:attempts:' + today, String(limit)]),
-    })
-    if (!response.ok) return false
-    return (await response.json()).result === 1
+    try {
+      const response = await fetcher(url.origin, {
+        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(2000),
+        headers: { Authorization: 'Bearer ' + env.ASSISTANT_QUOTA_REDIS_TOKEN, 'Content-Type': 'application/json' },
+        body: JSON.stringify(['EVAL', reserveScript, '1', 'portfolio:assistant:attempts:' + today, String(limit)]),
+      })
+      if (!response.ok) return denied('quota_http_' + response.status)
+      const result = (await response.json()).result
+      if (result === 1) return true
+      return denied(result === 0 ? 'quota_exhausted' : 'quota_invalid_response')
+    } catch (error) {
+      return denied(['TimeoutError', 'AbortError'].includes(error?.name) ? 'quota_timeout' : 'quota_network_or_parse_error')
+    }
   }
 }
 
@@ -59,9 +66,25 @@ export function productionEnvironment(env) {
   }
 }
 
-export function createVercelHandler(env = process.env) {
+export function createVercelHandler(env = process.env, { report: overrideReport, fetcher = fetch } = {}) {
   const production = productionEnvironment(env)
-  const engine = createProviderEngine({ env: production, reserveAttempt: createSharedQuota(production) })
+  // Opt-in only. Events contain fixed reason codes, booleans, statuses and timings.
+  const report = overrideReport || (env.AI_DIAGNOSTICS === 'true'
+    ? event => console.info('[assistant]', JSON.stringify(event)) : () => {})
+  const emit = event => { try { report(event) } catch { /* Diagnostics must not affect answers. */ } }
+  emit({
+    event: 'assistant_config',
+    environment: ['preview', 'production', 'development'].includes(env.VERCEL_ENV) ? env.VERCEL_ENV : 'other',
+    externalEnabled: env.AI_ENABLE_EXTERNAL === 'true',
+    geminiKeyPresent: Boolean(env.GEMINI_API_KEY?.trim()),
+    geminiModelAccepted: production.GEMINI_MODEL === 'gemini-3.5-flash-lite',
+    geminiAttested: production.AI_FREE_PROVIDERS.split(',').includes('gemini'),
+    openrouterKeyPresent: Boolean(env.OPENROUTER_API_KEY?.trim()),
+    configuredProviders: configuredProviders(production),
+    quotaUrlPresent: Boolean(env.ASSISTANT_QUOTA_REDIS_URL?.trim()),
+    quotaTokenPresent: Boolean(env.ASSISTANT_QUOTA_REDIS_TOKEN?.trim()),
+  })
+  const engine = createProviderEngine({ env: production, fetcher, report: emit, reserveAttempt: createSharedQuota(production, fetcher, emit) })
   const handle = createChatHandler({ env: production, engine, allowedOrigins: vercelAllowedOrigins(env) })
   return request => {
     // Vercel overwrites this header at its edge. Do not trust it on other hosts.

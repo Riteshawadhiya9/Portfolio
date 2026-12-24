@@ -164,6 +164,36 @@ test('production quota fails closed and reserves attempts atomically', async () 
   assert.equal((await engine.answer(input)).text, null)
 })
 
+test('Vercel diagnostics distinguish quota denial, provider timeout and fallback without private data', async () => {
+  const events = []
+  const config = {
+    ...env, VERCEL_ENV: 'preview', ASSISTANT_ALLOWED_ORIGIN: 'https://preview.example',
+    GEMINI_MODEL: 'gemini-3.5-flash-lite', AI_FREE_PROVIDERS: 'gemini,openrouter',
+    GEMINI_API_KEY: 'private-gemini-key', OPENROUTER_API_KEY: 'private-router-key',
+  }
+  const send = () => new Request('https://preview.example/api/chat', {
+    method: 'POST', headers: { Origin: 'https://preview.example', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: 'Tell me about VentureOS' }),
+  })
+  let calls = 0
+  const fetcher = async url => {
+    calls++
+    if (url.includes('upstash.io')) return response(200, { result: 1 })
+    if (url.includes('googleapis')) throw new DOMException('private error', 'TimeoutError')
+    return success(url)
+  }
+  const options = { report: event => events.push(event), fetcher }
+  assert.equal((await (await createVercelHandler(config, options)(send())).json()).mode, 'local')
+  assert.equal(calls, 0)
+  assert.ok(events.some(e => e.event === 'quota_url_missing'))
+  const handle = createVercelHandler({ ...config, ASSISTANT_QUOTA_REDIS_URL: 'https://example.upstash.io',
+    ASSISTANT_QUOTA_REDIS_TOKEN: 'private-redis-token' }, options)
+  assert.equal((await (await handle(send())).json()).mode, 'ai')
+  assert.ok(events.some(e => e.event === 'provider_failed' && e.provider === 'gemini' && e.reason === 'timeout'))
+  assert.ok(events.some(e => e.event === 'provider_success' && e.provider === 'openrouter'))
+  assert.doesNotMatch(JSON.stringify(events), /private-|private error|Tell me about VentureOS|example\.upstash/)
+})
+
 test('Vercel Preview accepts only explicitly configured HTTPS origins', async () => {
   const preview = 'https://portfolio-branch-example.vercel.app'
   const other = 'https://portfolio-review-example.vercel.app'

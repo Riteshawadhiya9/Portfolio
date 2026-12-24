@@ -78,7 +78,8 @@ export async function generate(name, env, { question, docs }, fetcher = fetch, t
   return answer.trim().slice(0, 2200)
 }
 
-export function createProviderEngine({ env = process.env, fetcher = fetch, now = Date.now, sleep = ms => new Promise(r => setTimeout(r, ms)), reserveAttempt = async () => true } = {}) {
+export function createProviderEngine({ env = process.env, fetcher = fetch, now = Date.now, sleep = ms => new Promise(r => setTimeout(r, ms)), reserveAttempt = async () => true, report = () => {} } = {}) {
+  const diagnostic = event => { try { report(event) } catch { /* Diagnostics must never affect answers. */ } }
   const cooldown = new Map()
   let day = ''
   let attempts = 0
@@ -91,22 +92,27 @@ export function createProviderEngine({ env = process.env, fetcher = fetch, now =
       const retryable = []
       const attempt = async (name) => {
         const remaining = deadline - now()
-        if (remaining <= 0) return { text: null, limited: true }
+        if (remaining <= 0) { diagnostic({ event: 'deadline_exceeded' }); return { text: null, limited: true } }
         const today = new Date(now()).toISOString().slice(0, 10)
         if (day !== today) { day = today; attempts = 0 }
-        if (attempts >= limit) return { text: null, limited: true }
+        if (attempts >= limit) { diagnostic({ event: 'instance_quota_exhausted' }); return { text: null, limited: true } }
         // Production can require an atomic, shared reservation before every call.
         try {
-          if (!await reserveAttempt({ limit, today })) return { text: null, limited: true }
-        } catch { return { text: null, limited: true } }
-        if (deadline - now() <= 0) return { text: null, limited: true }
+          if (!await reserveAttempt({ limit, today })) { diagnostic({ event: 'quota_reservation_denied' }); return { text: null, limited: true } }
+        } catch { diagnostic({ event: 'quota_reservation_failed' }); return { text: null, limited: true } }
+        if (deadline - now() <= 0) { diagnostic({ event: 'deadline_exceeded' }); return { text: null, limited: true } }
         attempts++
         total++
+        const started = now()
         try {
           const text = await generate(name, env, input, fetcher, Math.min(15000, remaining))
+          diagnostic({ event: 'provider_success', provider: name, elapsedMs: Math.max(0, now() - started) })
           return { text, provider: name, statuses }
         } catch (error) {
           const status = error instanceof ProviderError ? error.status : 0
+          const reason = ['TimeoutError', 'AbortError'].includes(error?.name) ? 'timeout'
+            : status ? 'provider_response' : 'network_or_parse_error'
+          diagnostic({ event: 'provider_failed', provider: name, status, reason, elapsedMs: Math.max(0, now() - started) })
           statuses.push({ provider: name, status })
           if ([400, 401, 403, 404].includes(status)) cooldown.set(name, Infinity)
           else if (status === 429 || error.retryAfter > 0) {
@@ -117,9 +123,11 @@ export function createProviderEngine({ env = process.env, fetcher = fetch, now =
           return { transient: ![400, 401, 403, 404, 429].includes(status) && !error.retryAfter }
         }
       }
-      for (const name of configuredProviders(env)) {
+      const providers = configuredProviders(env)
+      if (!providers.length) diagnostic({ event: 'no_configured_providers' })
+      for (const name of providers) {
         if (total >= 4) break
-        if ((cooldown.get(name) || 0) > now()) continue
+        if ((cooldown.get(name) || 0) > now()) { diagnostic({ event: 'provider_cooldown', provider: name }); continue }
         const result = await attempt(name)
         if (result.text || result.limited) return { ...result, statuses }
         if (result.transient) retryable.push(name)
