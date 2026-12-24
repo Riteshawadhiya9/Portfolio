@@ -94,7 +94,6 @@ export const knowledge = [
     text: 'You can email Ritesh at ritesh26.dev@gmail.com, use the contact form on his portfolio, or connect on LinkedIn and GitHub.',
     hi: 'Aap Ritesh ko ritesh26.dev@gmail.com par email kar sakte hain, ya portfolio, LinkedIn aur GitHub se connect kar sakte hain.',
     links: ['email', 'portfolio', 'linkedin', 'github'],
-  }
   },
   {
     id: 'resume-email',
@@ -102,7 +101,8 @@ export const knowledge = [
     aliases: ['resume email', 'email in resume', 'email on resume', 'resume email address', 'email mentioned in resume', 'email mentioned on resume', 'resume contact email'],
     text: 'The email address listed on Ritesh’s resume is riteshawadhiya723@gmail.com.',
     hi: 'Ritesh ke resume mein diya email address riteshawadhiya723@gmail.com hai.',
-    links: ['portfolio'],,
+    links: ['portfolio'],
+  },
   {
     id: 'internships',
     title: 'Internships',
