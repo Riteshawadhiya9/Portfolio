@@ -19,7 +19,8 @@ export function languageOf(question) {
 }
 
 // Phrase matches are deliberately conservative. Extend aliases when adding records.
-export function retrieve(question, previousQuestion = '') {
+export function retrieve(question, history = []) {
+  const turns = Array.isArray(history) ? history : (history ? [{ role: 'user', text: history }] : [])
   const score = (input) => {
     const normalized = ' ' + normalize(input) + ' '
     return knowledge.map((doc) => {
@@ -30,8 +31,12 @@ export function retrieve(question, previousQuestion = '') {
   }
   const direct = score(question)
   if (direct.length) return direct.slice(0, 2).map(({ doc }) => doc)
-  if (/^(tell me more|more|why|how does it work|what about it|aur batao|uske baare mein)\??$/i.test(question.trim())) {
-    return score(previousQuestion).slice(0, 1).map(({ doc }) => doc)
+  if (/^(tell me more|more|why|how does it work|what about it|and what about .+|what about .+|aur batao|uske baare mein)\\??$/i.test(question.trim())) {
+    for (const turn of [...turns].reverse()) {
+      if (turn.role !== 'user') continue
+      const prior = score(turn.text).slice(0, 1).map(({ doc }) => doc)
+      if (prior.length) return prior
+    }
   }
   if (/\b(projects|portfolio projects|featured projects|project list)\b/i.test(question)) {
     return [knowledge.find((doc) => doc.id === 'ai-projects')]
