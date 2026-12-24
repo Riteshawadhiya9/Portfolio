@@ -42,7 +42,7 @@ export const knowledge = [
   {
     id: 'videoxtract',
     title: 'VideoXtract',
-    aliases: ['videoxtract', 'video xtract', 'contextqa', 'context qa', 'video assistant', 'whisper', 'chromadb', 'video analysis', 'transcript', 'transcription', 'hindi transcript', 'sarvam ai'],
+    aliases: ['videoxtract', 'video xtract', 'contextqa', 'context qa', 'video assistant', 'whisper', 'wisper', 'how he uses whisper', 'how whisper works', 'chromadb', 'video analysis', 'transcript', 'transcription', 'hindi transcript', 'sarvam ai'],
     text: 'VideoXtract turns YouTube videos and uploaded media into searchable knowledge. The saved resume calls the matching project ContextQA. It uses Whisper for transcription; Mistral through LangChain for summaries, action items and key decisions; and RAG with ChromaDB and Hugging Face embeddings for context-aware Q&A. Its stack also lists Python, Streamlit and Sarvam AI. The resume does not confirm Hindi transcription or explain Sarvam AI’s role.',
     hi: 'VideoXtract YouTube videos aur uploaded media ko searchable knowledge mein badalta hai. Saved resume mein isi project ka naam ContextQA hai. Whisper transcription ke liye, Mistral summaries aur action items ke liye, aur ChromaDB ke saath RAG context-aware Q&A ke liye use hota hai. Resume Hindi transcription support confirm nahi karta.',
     links: ['videoxtract'],
