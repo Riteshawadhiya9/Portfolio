@@ -18,17 +18,17 @@ export const knowledge = [
   {
     id: 'education',
     title: 'Education',
-    aliases: ['education', 'college', 'degree', 'btech', 'b tech', 'university', 'school', 'study', 'studying', 'padhai', 'padhta', 'institute', 'year'],
-    text: 'Ritesh is a final-year B.Tech Computer Science and Engineering (AI & ML) student at Technocrats Institute of Technology and Science, Bhopal (2023–2027).',
-    hi: 'Ritesh Technocrats Institute of Technology and Science, Bhopal mein B.Tech CSE (AI & ML) ke final-year student hain. Unka course 2023–2027 hai.',
+    aliases: ['education', 'college', 'degree', 'btech', 'b tech', 'university', 'school', 'study', 'studying', 'padhai', 'padhta', 'institute', 'year', 'cgpa', 'gpa', 'grade'],
+    text: 'Ritesh is a final-year B.Tech Computer Science and Engineering (AI & ML) student at Technocrats Institute of Technology and Science, Bhopal (2023–2027). His current CGPA is 8.5.',
+    hi: 'Ritesh Technocrats Institute of Technology and Science, Bhopal mein B.Tech CSE (AI & ML) ke final-year student hain. Unka course 2023–2027 hai aur current CGPA 8.5 hai.',
     links: ['portfolio'],
   },
   {
     id: 'skills',
     title: 'Technical skills',
     aliases: ['skills', 'technologies', 'technology', 'tech stack', 'stack', 'languages', 'tools', 'programming', 'kaun si technologies', 'kaunsi technology', 'skills kya'],
-    text: 'Ritesh lists Java, JavaScript, TypeScript, Python, HTML, CSS, React, Next.js, Node.js, Express.js, Tailwind CSS, MongoDB, MySQL, Supabase and Git among his portfolio skills. His projects also use PostgreSQL, LangChain and RAG. He is currently exploring agentic AI, LangGraph and multi-agent workflows.',
-    hi: 'Ritesh ke portfolio mein Java, JavaScript, TypeScript, Python, React, Next.js, Node.js, databases aur Git jaise skills hain. Woh RAG, LangChain aur multi-agent workflows par bhi kaam aur exploration kar rahe hain.',
+    text: 'Ritesh’s resume lists Java, Python (basic), JavaScript (basic), HTML, CSS, React.js, Tailwind CSS, Express.js, Node.js, LangChain, RAG, MongoDB and MySQL. His portfolio also lists TypeScript, Next.js, Supabase and Git; his projects use PostgreSQL, Mistral, Whisper, ChromaDB, Firebase and Gemini. He has used VS Code, IntelliJ IDEA, Jupyter Notebook and Postman.',
+    hi: 'Ritesh ki skills mein Java, Python aur JavaScript (basic), React, Node.js, Express, Tailwind CSS, MongoDB, MySQL, LangChain aur RAG shamil hain. Unke projects mein TypeScript, Next.js, Supabase, PostgreSQL, Gemini, Whisper aur ChromaDB ka bhi use hua hai.',
     links: ['portfolio', 'github'],
   },
   {
@@ -42,9 +42,9 @@ export const knowledge = [
   {
     id: 'videoxtract',
     title: 'VideoXtract',
-    aliases: ['videoxtract', 'video xtract', 'video assistant', 'whisper', 'chromadb', 'video analysis'],
-    text: 'VideoXtract turns YouTube videos and uploaded media into searchable knowledge. It uses Whisper for transcription, Mistral for summarization and RAG with ChromaDB for Q&A, action items and semantic search. Its stack includes Python, Streamlit, LangChain and Hugging Face.',
-    hi: 'VideoXtract YouTube aur uploaded media ko searchable knowledge mein badalta hai. Whisper transcription, Mistral summaries aur ChromaDB ke saath RAG se Q&A aur semantic search hoti hai.',
+    aliases: ['videoxtract', 'video xtract', 'contextqa', 'context qa', 'video assistant', 'whisper', 'chromadb', 'video analysis', 'transcript', 'transcription', 'hindi transcript', 'sarvam ai'],
+    text: 'VideoXtract turns YouTube videos and uploaded media into searchable knowledge. The saved resume calls the matching project ContextQA. It uses Whisper for transcription; Mistral through LangChain for summaries, action items and key decisions; and RAG with ChromaDB and Hugging Face embeddings for context-aware Q&A. Its stack also lists Python, Streamlit and Sarvam AI. The resume does not confirm Hindi transcription or explain Sarvam AI’s role.',
+    hi: 'VideoXtract YouTube videos aur uploaded media ko searchable knowledge mein badalta hai. Saved resume mein isi project ka naam ContextQA hai. Whisper transcription ke liye, Mistral summaries aur action items ke liye, aur ChromaDB ke saath RAG context-aware Q&A ke liye use hota hai. Resume Hindi transcription support confirm nahi karta.',
     links: ['videoxtract'],
   },
   {
@@ -58,9 +58,9 @@ export const knowledge = [
   {
     id: 'krishiai',
     title: 'KrishiAI',
-    aliases: ['krishiai', 'krishi ai', 'agriculture', 'farming', 'farmers', 'crop', 'kisan'],
-    text: 'KrishiAI is an agriculture platform for crop disease identification, local weather information and farm inventory management. It combines Gemini AI, multilingual voice assistance, Firebase authentication and an interactive 3D interface using React and Tailwind CSS.',
-    hi: 'KrishiAI farmers ke liye crop disease identification, local weather aur farm inventory tools deta hai. Ismein Gemini AI, multilingual voice assistant aur Firebase authentication hain.',
+    aliases: ['krishiai', 'krishi ai', 'agriculture', 'farming', 'farmers', 'crop', 'kisan', 'weather', 'multilingual voice', 'indian languages'],
+    text: 'KrishiAI helps farmers identify crop diseases, check local weather and manage farm inventory. The resume lists Gemini 2.5 Flash for crop-image diagnosis, Web Speech API voice support in six Indian languages, Firebase Authentication and Firestore for inventory, and OpenWeatherMap for weather advisories. It uses React, Vite and Tailwind CSS.',
+    hi: 'KrishiAI farmers ko crop diseases pehchanne, local weather dekhne aur farm inventory manage karne mein madad karta hai. Resume ke mutabik ismein Gemini 2.5 Flash, chhe Indian languages ke liye voice support, Firebase aur OpenWeatherMap use hote hain.',
     links: ['krishiai'],
   },
   {
@@ -104,11 +104,19 @@ export const knowledge = [
     links: ['portfolio', 'linkedin'],
   },
   {
+    id: 'resume',
+    title: 'Resume and development experience',
+    aliases: ['resume', 'cv', 'career summary', 'professional experience', 'development experience', 'years of experience', 'years experience', 'work experience', 'job experience', 'experience'],
+    text: 'Ritesh is a final-year B.Tech CSE (AI & ML) student at Technocrats Institute of Technology and Science, Bhopal. His current CGPA is 8.5. His resume presents him as an entry-level candidate and does not list years of professional software-development experience. It shows hands-on project work in full-stack development, AI, transcription, RAG, agriculture and multilingual voice assistance.',
+    hi: 'Ritesh Technocrats Institute of Technology and Science, Bhopal mein final-year B.Tech CSE (AI & ML) student hain aur unka current CGPA 8.5 hai. Resume mein professional software-development ke years nahi diye gaye; ismein unke full-stack aur AI projects ka experience dikhaya gaya hai.',
+    links: ['portfolio', 'github'],
+  },
+  {
     id: 'achievements',
-    title: 'Historical achievements',
-    aliases: ['achievement', 'achievements', 'certification', 'certifications', 'oracle', 'leetcode', 'codechef', 'hackerrank', 'resume'],
-    text: 'An earlier resume listed Oracle Cloud Infrastructure AI Foundations Associate, 350+ LeetCode problems, a 2-star CodeChef achievement and HackerRank achievements. These are historical figures and have not been confirmed as current.',
-    hi: 'Purane resume mein Oracle AI Foundations Associate, 350+ LeetCode problems, 2-star CodeChef aur HackerRank achievements listed the. Ye historical details hain aur current status confirm nahi hai.',
+    title: 'Resume achievements',
+    aliases: ['achievement', 'achievements', 'certification', 'certifications', 'oracle', 'leetcode', 'codechef', 'hackerrank'],
+    text: 'Ritesh’s resume lists Oracle Cloud Infrastructure AI Foundations Associate, 350+ LeetCode problems, and 2-star achievements on CodeChef and HackerRank. These are resume-listed figures; current counts and status may have changed.',
+    hi: 'Ritesh ke resume mein Oracle Cloud Infrastructure AI Foundations Associate, LeetCode par 350+ problems aur CodeChef aur HackerRank par 2-star achievements listed hain. Current count ya status badal sakta hai.',
     links: ['portfolio', 'github'],
   },
 ]
