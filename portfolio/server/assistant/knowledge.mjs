@@ -1,3 +1,5 @@
+import { portfolioProfile, portfolioProjects } from '../../src/data/portfolioData.mjs'
+
 // Public, curated portfolio facts only. Edit these records when the profile changes.
 export const profileLinks = {
   portfolio: 'https://www.riteshawadhiya.me/',
@@ -6,11 +8,19 @@ export const profileLinks = {
   x: 'https://x.com/_RiteshAwadhiya',
 }
 
-export const knowledge = [
+const records = [
+  {
+    id: 'identity',
+    title: 'Name and surname',
+    aliases: ['surname', 'last name', 'first name', 'full name', 'his name', 'candidate name', 'name of candidate', 'name of the candidate', 'who is the candidate', 'who is the student', 'naam', 'unka naam'],
+    text: 'The candidate’s full name is ' + portfolioProfile.fullName + '. His first name is ' + portfolioProfile.firstName + ' and his surname is ' + portfolioProfile.surname + '.',
+    hi: 'Candidate ka naam ' + portfolioProfile.fullName + ' hai. Unka surname ' + portfolioProfile.surname + ' hai.',
+    links: ['portfolio'],
+  },
   {
     id: 'profile',
     title: 'Ritesh Awadhiya',
-    aliases: ['about ritesh', 'who is ritesh', 'tell me about ritesh', 'profile', 'background', 'introduce', 'kaun', 'kaun hai', 'parichay', 'about him'],
+    aliases: ['about ritesh', 'who is ritesh', 'tell me about ritesh', 'profile', 'background', 'introduce', 'kaun hai', 'parichay', 'about him'],
     text: 'Ritesh Awadhiya is a final-year B.Tech Computer Science and Engineering student specializing in AI and ML and a Full-Stack AI Engineer. He builds full-stack applications and explores generative AI, RAG, agentic AI and intelligent automation.',
     hi: 'Ritesh Awadhiya final-year B.Tech CSE (AI & ML) student aur Full-Stack AI Engineer hain. Woh full-stack applications banate hain aur Generative AI, RAG aur intelligent automation explore kar rahe hain.',
     links: ['portfolio', 'github'],
@@ -18,18 +28,18 @@ export const knowledge = [
   {
     id: 'education',
     title: 'Education',
-    aliases: ['education', 'college', 'degree', 'btech', 'b tech', 'university', 'school', 'study', 'studying', 'padhai', 'padhta', 'institute', 'year', 'cgpa', 'gpa', 'grade'],
-    text: 'Ritesh is a final-year B.Tech Computer Science and Engineering (AI & ML) student at Technocrats Institute of Technology and Science, Bhopal (2023–2027). His current CGPA is 8.5.',
-    hi: 'Ritesh Technocrats Institute of Technology and Science, Bhopal mein B.Tech CSE (AI & ML) ke final-year student hain. Unka course 2023–2027 hai aur current CGPA 8.5 hai.',
-    links: ['portfolio'],
+    aliases: ['education', 'college', 'degree', 'btech', 'b tech', 'university', 'school', 'study', 'studying', 'padhai', 'institute', 'cgpa', 'gpa', 'grade', 'graduation', 'graduate'],
+    text: 'Ritesh is a final-year ' + portfolioProfile.degree + ' student at ' + portfolioProfile.college + ' (' + portfolioProfile.studyPeriod + '). His current CGPA is ' + portfolioProfile.currentCgpa + '. The linked resume PDF still shows 7.5. Ritesh has provided 8.5 as the current CGPA. His resume lists Senior Secondary (2022–2023) and Secondary (2020–2021) at Simran Public School, Maihar, M.P. Board.',
+    hi: 'Ritesh ' + portfolioProfile.college + ' mein ' + portfolioProfile.degree + ' ke final-year student hain. Unka course ' + portfolioProfile.studyPeriod + ' hai aur current CGPA ' + portfolioProfile.currentCgpa + ' hai. Linked resume mein abhi 7.5 likha hai.',
+    links: ['portfolio', 'resume'],
   },
   {
     id: 'skills',
     title: 'Technical skills',
-    aliases: ['skills', 'technologies', 'technology', 'tech stack', 'stack', 'languages', 'tools', 'programming', 'kaun si technologies', 'kaunsi technology', 'skills kya'],
-    text: 'Ritesh’s resume lists Java, Python (basic), JavaScript (basic), HTML, CSS, React.js, Tailwind CSS, Express.js, Node.js, LangChain, RAG, MongoDB and MySQL. His portfolio also lists TypeScript, Next.js, Supabase and Git; his projects use PostgreSQL, Mistral, Whisper, ChromaDB, Firebase and Gemini. He has used VS Code, IntelliJ IDEA, Jupyter Notebook and Postman.',
-    hi: 'Ritesh ki skills mein Java, Python aur JavaScript (basic), React, Node.js, Express, Tailwind CSS, MongoDB, MySQL, LangChain aur RAG shamil hain. Unke projects mein TypeScript, Next.js, Supabase, PostgreSQL, Gemini, Whisper aur ChromaDB ka bhi use hua hai.',
-    links: ['portfolio', 'github'],
+    aliases: ['skills', 'technical skills', 'technologies', 'technology', 'tech stack', 'stack', 'languages', 'tools', 'programming', 'frameworks', 'kaun si technologies', 'kaunsi technology', 'skills kya'],
+    text: 'The resume lists Java, Python (basic), JavaScript (basic), HTML, CSS, React.js, Tailwind CSS, Express.js, Node.js, LangChain, RAG, generative AI, MongoDB and MySQL. Developer tools include VS Code, IntelliJ IDEA, Jupyter Notebook, Postman, Git and GitHub. The portfolio also lists TypeScript, Next.js, Supabase and LangGraph. Project stacks include PostgreSQL, Firebase, Vite, Streamlit, Whisper, Mistral, ChromaDB, Gemini and Tavily.',
+    hi: 'Ritesh ki technical skills mein Java, Python aur JavaScript (basic), HTML, CSS, React, Node.js, Express, Tailwind CSS, MongoDB, MySQL, LangChain aur RAG shamil hain. Portfolio mein TypeScript, Next.js, Supabase aur LangGraph bhi listed hain.',
+    links: ['portfolio', 'github', 'resume'],
   },
   {
     id: 'ventureos',
@@ -42,9 +52,9 @@ export const knowledge = [
   {
     id: 'videoxtract',
     title: 'VideoXtract',
-    aliases: ['videoxtract', 'video xtract', 'contextqa', 'context qa', 'video assistant', 'whisper', 'wisper', 'how he uses whisper', 'how whisper works', 'chromadb', 'video analysis', 'transcript', 'transcription', 'hindi transcript', 'sarvam ai'],
-    text: 'VideoXtract turns YouTube videos and uploaded media into searchable knowledge. The saved resume calls the matching project ContextQA. It uses Whisper for transcription; Mistral through LangChain for summaries, action items and key decisions; and RAG with ChromaDB and Hugging Face embeddings for context-aware Q&A. Its stack also lists Python, Streamlit and Sarvam AI. The resume does not confirm Hindi transcription or explain Sarvam AI’s role.',
-    hi: 'VideoXtract YouTube videos aur uploaded media ko searchable knowledge mein badalta hai. Saved resume mein isi project ka naam ContextQA hai. Whisper transcription ke liye, Mistral summaries aur action items ke liye, aur ChromaDB ke saath RAG context-aware Q&A ke liye use hota hai. Resume Hindi transcription support confirm nahi karta.',
+    aliases: ['videoxtract', 'video xtract', 'video assistant', 'whisper', 'wisper', 'chromadb', 'video analysis', 'hindi transcript'],
+    text: 'VideoXtract transforms YouTube videos and uploaded media into searchable knowledge. Whisper transcribes audio into text. Mistral summarizes the transcript, and RAG with ChromaDB supports questions, action items and semantic search. Its portfolio stack is Python, Streamlit, LangChain, Whisper and ChromaDB. The resume also describes a similar project named ContextQA.',
+    hi: 'VideoXtract videos aur uploaded media ko searchable banata hai. Whisper audio ko text mein convert karta hai. Mistral summary banata hai aur ChromaDB ke saath RAG questions aur search mein madad karta hai.',
     links: ['videoxtract'],
   },
   {
@@ -121,30 +131,82 @@ export const knowledge = [
   },
   {
     id: 'achievements',
-    title: 'Resume achievements',
-    aliases: ['achievement', 'achievements', 'certification', 'certifications', 'oracle', 'leetcode', 'codechef', 'hackerrank'],
-    text: 'Ritesh’s resume lists Oracle Cloud Infrastructure AI Foundations Associate, 350+ LeetCode problems, and 2-star achievements on CodeChef and HackerRank. These are resume-listed figures; current counts and status may have changed.',
-    hi: 'Ritesh ke resume mein Oracle Cloud Infrastructure AI Foundations Associate, LeetCode par 350+ problems aur CodeChef aur HackerRank par 2-star achievements listed hain. Current count ya status badal sakta hai.',
+    title: 'Certifications and achievements',
+    aliases: ['certification', 'certifications', 'certificate', 'certificates', 'achievement', 'achievements', 'oracle', 'servicenow', 'cmdb', 'csdm', 'leetcode', 'codechef', 'hackerrank'],
+    text: 'The linked resume lists ServiceNow Certified Implementation Specialist – Data Foundations (CMDB and CSDM), Oracle Cloud Infrastructure AI Foundations Associate, 350+ LeetCode problems, and 2-star achievements on CodeChef and HackerRank. These are the figures listed in the resume.',
+    hi: 'Resume mein ServiceNow Certified Implementation Specialist – Data Foundations (CMDB aur CSDM), Oracle Cloud Infrastructure AI Foundations Associate, 350+ LeetCode problems aur CodeChef aur HackerRank par 2-star achievements listed hain.',
+    links: ['resume', 'github'],
+  },
+  {
+    id: 'school',
+    title: 'School education',
+    aliases: ['school name', 'which school', 'school did', 'senior secondary', 'secondary education', 'class 10', 'class 12', 'simran public school', 'schooling'],
+    text: 'Ritesh completed Senior Secondary in 2022–2023 and Secondary in 2020–2021 at Simran Public School, Maihar, M.P. Board.',
+    hi: 'Ritesh ne Simran Public School, Maihar, M.P. Board se Senior Secondary 2022–2023 aur Secondary 2020–2021 mein complete ki.',
+    links: ['resume'],
+  },
+  {
+    id: 'coursework',
+    title: 'Coursework and soft skills',
+    aliases: ['coursework', 'core subjects', 'subjects', 'data structures', 'object oriented programming', 'cloud computing', 'soft skills', 'strengths', 'adaptability', 'time management'],
+    text: 'The resume lists Data Structures and Algorithms, Object-Oriented Programming and Cloud Computing as core coursework. It lists problem solving, adaptability, resilience, time management and collaboration as soft skills.',
+    hi: 'Resume mein Data Structures and Algorithms, OOP aur Cloud Computing coursework hai. Soft skills mein problem solving, adaptability, resilience, time management aur collaboration hain.',
+    links: ['resume'],
+  },
+  {
+    id: 'career',
+    title: 'Career objective',
+    aliases: ['career objective', 'career goal', 'career goals', 'career summary', 'looking for a job', 'entry level', 'career focus'],
+    text: 'Ritesh is seeking an entry-level opportunity to build scalable and intelligent solutions. His stated focus is programming, problem solving, data-driven systems and continued learning in a growth-oriented organization.',
+    hi: 'Ritesh entry-level opportunity mein scalable aur intelligent solutions par kaam karna chahte hain. Unka focus programming, problem solving aur data-driven systems par hai.',
+    links: ['resume', 'portfolio'],
+  },
+  {
+    id: 'contextqa',
+    title: 'ContextQA',
+    aliases: ['contextqa', 'context qa', 'resume video project'],
+    text: 'The resume describes ContextQA as a video and audio analysis platform. It accepts YouTube URLs and local files, uses OpenAI Whisper for transcription and Mistral through LangChain for summaries, action items and key decisions. A RAG Q&A engine uses ChromaDB and Hugging Face embeddings to search transcripts. The listed stack includes Python, Streamlit and Sarvam AI.',
+    hi: 'Resume mein ContextQA video aur audio ko transcribe aur summarize karta hai. Whisper transcription, Mistral summaries aur ChromaDB ke saath RAG questions ke liye use hota hai.',
+    links: ['resume'],
+  },
+  {
+    id: 'project-list',
+    title: 'Portfolio projects',
+    aliases: ['all projects', 'project list', 'list of projects', 'what projects', 'which projects', 'portfolio projects', 'his projects', 'projects has he built'],
+    text: 'The portfolio lists ' + portfolioProjects.map(project => project.title).join(', ') + '.',
+    hi: 'Portfolio mein ' + portfolioProjects.map(project => project.title).join(', ') + ' projects listed hain.',
     links: ['portfolio', 'github'],
   },
+
 ]
+
+// Project cards and assistant answers share the portfolio's project data.
+export const knowledge = records.map(record => {
+  const project = portfolioProjects.find(item => item.id === record.id || (record.id === 'gaming' && item.id === '3d-gaming'))
+  if (!project) return record
+  return {
+    ...record,
+    text: project.description + ' ' + record.text + ' Technologies: ' + project.technologies.join(', ') + '.',
+  }
+})
 
 export const publicLinks = {
   ...profileLinks,
+  resume: 'https://www.riteshawadhiya.me/Ritesh_Awadhiya_.pdf',
   email: 'mailto:ritesh26.dev@gmail.com',
-  ventureos: 'https://github.com/Riteshawadhiya9/VentureOS',
-  videoxtract: 'https://github.com/Riteshawadhiya9/VideoXtract----AI-Video-Assistant',
-  gaming: 'https://github.com/Riteshawadhiya9/3D_Gaming_Website',
-  gamingLive: 'https://redefine-gaming26.netlify.app/',
-  krishiai: 'https://github.com/Riteshawadhiya9/Krishi-AI',
-  researchmind: 'https://github.com/Riteshawadhiya9/Multi-Agent-Research-Assistant',
-  cortex: 'https://github.com/Riteshawadhiya9/CortexAI',
+  ventureos: portfolioProjects.find(project => project.id === 'ventureos').links.github,
+  videoxtract: portfolioProjects.find(project => project.id === 'videoxtract').links.github,
+  gaming: portfolioProjects.find(project => project.id === '3d-gaming').links.github,
+  gamingLive: portfolioProjects.find(project => project.id === '3d-gaming').links.live,
+  krishiai: portfolioProjects.find(project => project.id === 'krishiai').links.github,
+  researchmind: portfolioProjects.find(project => project.id === 'researchmind').links.github,
+  cortex: portfolioProjects.find(project => project.id === 'cortexai').links.github,
 }
 
 // Hindi answers are curated separately from the Romanized Hinglish variants.
 export const hindiAnswers = {
   profile: 'रितेश अवधिया B.Tech CSE (AI एवं ML) के अंतिम वर्ष के छात्र और Full-Stack AI Engineer हैं। वे फुल-स्टैक ऐप बनाते हैं और Generative AI, RAG तथा ऑटोमेशन पर काम खोज रहे हैं।',
-  education: 'रितेश Technocrats Institute of Technology and Science, भोपाल में B.Tech CSE (AI एवं ML) के अंतिम वर्ष के छात्र हैं। उनकी पढ़ाई 2023–2027 की है।',
+  education: 'रितेश Technocrats Institute of Technology and Science, भोपाल में B.Tech CSE (AI एवं ML) के अंतिम वर्ष के छात्र हैं। उनकी पढ़ाई 2023–2027 की है। वर्तमान CGPA 8.5 है।',
   skills: 'रितेश की पोर्टफोलियो स्किल्स में Java, JavaScript, TypeScript, Python, React, Next.js, Node.js, डेटाबेस और Git शामिल हैं। वे RAG और मल्टी-एजेंट वर्कफ़्लो भी सीख रहे हैं।',
   ventureos: 'VentureOS संस्थापकों, निवेशकों, मेंटर्स और प्रतिभाओं को जोड़ता है। इसमें रोल-आधारित डैशबोर्ड, भर्ती, सुरक्षित दस्तावेज़ साझा करना और अनुमति-आधारित AI खोज शामिल हैं। कुछ सुविधाओं के लिए कॉन्फ़िगरेशन ज़रूरी है।',
   videoxtract: 'VideoXtract YouTube और अपलोड किए गए मीडिया को खोज योग्य बनाता है। इसमें Whisper ट्रांसक्रिप्शन, Mistral सारांश और ChromaDB के साथ RAG आधारित सवाल-जवाब हैं।',
@@ -155,5 +217,5 @@ export const hindiAnswers = {
   'ai-projects': 'रितेश के AI प्रोजेक्ट्स में VideoXtract, ResearchMind, KrishiAI, VentureOS और Cortex AI का लर्निंग फ्रंटएंड शामिल हैं।',
   contact: 'आप रितेश को ritesh26.dev@gmail.com पर ईमेल कर सकते हैं या उनके पोर्टफोलियो, LinkedIn और GitHub से जुड़ सकते हैं।',
   internships: 'रितेश अंतिम वर्ष के छात्र हैं। उनकी वर्तमान इंटर्नशिप उपलब्धता की पुष्टि नहीं हुई है। अवसरों के लिए LinkedIn या पोर्टफोलियो से संपर्क करें।',
-  achievements: 'पुराने रिज़्यूमे में Oracle AI Foundations Associate, 350+ LeetCode समस्याएँ, 2-स्टार CodeChef और HackerRank उपलब्धियाँ दर्ज थीं। वर्तमान स्थिति की पुष्टि नहीं हुई है।',
+  achievements: 'रिज़्यूमे में Oracle Cloud Infrastructure AI Foundations Associate और ServiceNow Certified Implementation Specialist – Data Foundations (CMDB और CSDM) प्रमाणपत्र दर्ज हैं। इसमें 350+ LeetCode समस्याएँ और 2-स्टार CodeChef तथा HackerRank उपलब्धियाँ भी दर्ज हैं। वर्तमान स्थिति अलग हो सकती है।',
 }

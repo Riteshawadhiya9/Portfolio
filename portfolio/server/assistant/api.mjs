@@ -1,9 +1,9 @@
 import { createProviderEngine } from './providers.mjs'
 import { isInjection, languageOf, localAnswer, retrieve, sourcesFor } from './retrieval.mjs'
 
-const MAX_BODY = 4096
+const MAX_BODY = 65536
 const MAX_QUESTION = 500
-const MAX_HISTORY_ITEMS = 8
+const MAX_HISTORY_ITEMS = 30
 const MAX_HISTORY_TEXT = 400
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), {
   status,
@@ -62,9 +62,11 @@ export function redact(value) {
 }
 
 function answerResumeEmail(question, history) {
-  const asksAboutResume = /\b(?:resume|résumé|cv)\b|\b(?:mentioned|listed|written)\s+(?:in|on)\s+(?:his\s+)?resume\b/i.test(question)
-  const priorEmailRequest = history.some(item => item.role === 'user' && /\bemail\b/i.test(item.text))
-  if (!asksAboutResume || (!/\bemail\b/i.test(question) && !priorEmailRequest)) return null
+  const asksAboutResume = /\b(?:resume|résumé|cv)\b/i.test(question)
+  const previous = [...history].reverse().find(item => item.role === 'user')?.text || ''
+  const asksForEmail = /\b(?:email|e mail|email id)\b/i.test(question)
+  const clarifiesEmail = /\b(?:that|this|one|mentioned|listed|written)\b/i.test(question) && /\bemail\b/i.test(previous)
+  if (!asksAboutResume || (!asksForEmail && !clarifiesEmail)) return null
   return 'The email listed on Ritesh’s resume is riteshawadhiya723@gmail.com.'
 }
 

@@ -26,10 +26,27 @@ function safeLink(value) {
   } catch { return null }
 }
 
+const SESSION_KEY = 'ritesh-assistant-chat-v1'
+const MAX_MESSAGES = 30
+
+function readSession() {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(SESSION_KEY) || '[]')
+    if (!Array.isArray(saved)) return []
+    return saved.filter(item => item && ['user', 'assistant'].includes(item.role) && typeof item.text === 'string')
+      .slice(-MAX_MESSAGES)
+      .map(item => ({
+        role: item.role,
+        text: item.text.slice(0, item.role === 'user' ? 500 : 2200),
+        sources: Array.isArray(item.sources) ? item.sources.filter(source => source && safeLink(source.url)).slice(0, 4) : [],
+      }))
+  } catch { return [] }
+}
+
 export default function RiteshAssistant() {
   const reduced = useReducedMotion()
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState([])
+  const [messages, setMessages] = useState(readSession)
   const [draft, setDraft] = useState('')
   const [loading, setLoading] = useState(false)
   const launcher = useRef(null)
@@ -55,6 +72,13 @@ export default function RiteshAssistant() {
 
   useEffect(() => () => pending.current?.abort(), [])
 
+  useEffect(() => {
+    try {
+      if (messages.length) window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(messages))
+      else window.sessionStorage.removeItem(SESSION_KEY)
+    } catch { /* Chat remains available when browser storage is disabled. */ }
+  }, [messages])
+
   function close() {
     setOpen(false)
     launcher.current?.focus()
@@ -74,8 +98,10 @@ export default function RiteshAssistant() {
     if (!question || question.length > 500 || pending.current) return
     const controller = new AbortController()
     pending.current = controller
-    const history = messages.slice(-8).map(({ role, text }) => ({ role, text: text.slice(0, 400) }))
-    setMessages(old => [...old, { role: 'user', text: question }].slice(-30))
+    const asksAboutHistory = /\b(?:first|1st|second|2nd|last|previous)\b.*\b(?:question|ques)\b/i.test(question)
+    const history = (asksAboutHistory ? messages : messages.slice(-8))
+      .map(({ role, text }) => ({ role, text: text.slice(0, 400) }))
+    setMessages(old => [...old, { role: 'user', text: question }].slice(-MAX_MESSAGES))
     setDraft('')
     setLoading(true)
     try {
@@ -89,11 +115,11 @@ export default function RiteshAssistant() {
       if (typeof data.answer !== 'string') throw new Error('Invalid response')
       if (!controller.signal.aborted) setMessages(old => [...old, {
         role: 'assistant', text: data.answer, sources: Array.isArray(data.sources) ? data.sources : [], mode: data.mode,
-      }].slice(-30))
+      }].slice(-MAX_MESSAGES))
     } catch {
       if (!controller.signal.aborted) setMessages(old => [...old, {
         role: 'assistant', text: 'Sorry, I couldn’t reach the assistant. Please try again in a moment.',
-      }].slice(-30))
+      }].slice(-MAX_MESSAGES))
     } finally {
       if (pending.current === controller) { pending.current = null; setLoading(false) }
     }

@@ -2,6 +2,7 @@ import React from 'react'
 import ParticlesBackground from '../components/ParticlesBackground'
 import { motion, useReducedMotion } from 'framer-motion'
 import me from '../assets/me.jpg'
+import { portfolioProfile } from '../data/portfolioData.mjs'
 
 const About = () => {
   const reducedMotion = useReducedMotion()
@@ -51,7 +52,7 @@ const glows = [
 
         <div className='flex-1 flex flex-col justify-center text-center md:text-left'>
 
-          <h2 className='text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-[#1cd8d2] via-[#00bf8f] to-[#1cd8d2]'>Ritesh Awadhiya</h2>
+          <h2 className='text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-[#1cd8d2] via-[#00bf8f] to-[#1cd8d2]'>{portfolioProfile.fullName}</h2>
 
           <p className='font-semibold mt-2 text-lg sm:text-xl text-white/90'>Full-Stack AI Engineer</p>
 

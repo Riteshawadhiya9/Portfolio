@@ -6,6 +6,7 @@ import { FaGithub, FaXTwitter, FaLinkedin } from 'react-icons/fa6'
 import { SiGmail } from 'react-icons/si'
 import { CustomDiscord, CustomInstagram, CustomTiktok, CustomPortfolio, CustomEmail } from '../components/icons/CustomSocialIcons'
 import avator from "../assets/avator.png";
+import { portfolioProfile } from "../data/portfolioData.mjs";
 
 
 const social = [
@@ -88,7 +89,7 @@ useEffect(()=>{
              animate={{ opacity: 1, y: 0 }}
              transition={{ duration:1 }}
 
-            >Hello, I'm <span className='text-white font-bold text-4xl sm:text-5xl xl:text-7xl'>Ritesh Awadhiya  </span></motion.h2>
+            >Hello, I'm <span className='text-white font-bold text-4xl sm:text-5xl xl:text-7xl'>{portfolioProfile.fullName}</span></motion.h2>
 
             <motion.p 
              className='mt-6 text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0'
