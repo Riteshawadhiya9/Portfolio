@@ -74,14 +74,14 @@ export default function RiteshAssistant() {
     if (!question || question.length > 500 || pending.current) return
     const controller = new AbortController()
     pending.current = controller
-    const previousQuestion = messages.filter(message => message.role === 'user').at(-1)?.text
+    const history = messages.slice(-8).map(({ role, text }) => ({ role, text: text.slice(0, 400) }))
     setMessages(old => [...old, { role: 'user', text: question }].slice(-30))
     setDraft('')
     setLoading(true)
     try {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, ...(previousQuestion ? { previousQuestion } : {}) }),
+        body: JSON.stringify({ question, history }),
         signal: controller.signal,
       })
       if (!response.ok) throw new Error('Request failed')
