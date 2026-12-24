@@ -61,6 +61,13 @@ export function redact(value) {
     .replace(/\+?\d[\d ()-]{8,}\d/g, '[number]')
 }
 
+function answerResumeEmail(question, history) {
+  const asksAboutResume = /\b(?:resume|résumé|cv)\b|\b(?:mentioned|listed|written)\s+(?:in|on)\s+(?:his\s+)?resume\b/i.test(question)
+  const priorEmailRequest = history.some(item => item.role === 'user' && /\bemail\b/i.test(item.text))
+  if (!asksAboutResume || (!/\bemail\b/i.test(question) && !priorEmailRequest)) return null
+  return 'The email listed on Ritesh’s resume is riteshawadhiya723@gmail.com.'
+}
+
 function answerHistoryQuestion(question, history) {
   if (!/\b(?:what was|tell me|repeat|which was|what is)\b.*\b(?:question|ques)\b|\b(?:first|1st|second|2nd|last|previous)\s+(?:question|ques)\b/i.test(question)) return null
   const questions = history.filter(item => item.role === 'user').map(item => item.text)
@@ -101,6 +108,8 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     const language = languageOf(question)
     const historyAnswer = answerHistoryQuestion(question, history)
     if (historyAnswer) return json({ answer: historyAnswer, sources: [], mode: 'local' })
+    const resumeEmailAnswer = answerResumeEmail(question, history)
+    if (resumeEmailAnswer) return json({ answer: resumeEmailAnswer, sources: [], mode: 'local' })
     const docs = retrieve(question, history)
     if (isInjection(question)) {
       return json({ answer: 'I can only help with public information about Ritesh’s portfolio.', sources: [], mode: 'local' })
