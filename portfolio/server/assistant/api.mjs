@@ -68,6 +68,11 @@ function answerResumeEmail(question, history) {
   return 'The email listed on Ritesh’s resume is riteshawadhiya723@gmail.com.'
 }
 
+function answerLanguagePreference(question) {
+  if (!/\b(?:why|how come)\b.*\b(?:talk|speak|answer|respond)\b.*\b(?:hinglish|hindi|english|language)\b/i.test(question)) return null
+  return 'I misread the language of your earlier messages. I’ll match the language of each new question; since you asked in English, I’ll use English.'
+}
+
 function answerHistoryQuestion(question, history) {
   if (!/\b(?:what was|tell me|repeat|which was|what is)\b.*\b(?:question|ques)\b|\b(?:first|1st|second|2nd|last|previous)\s+(?:question|ques)\b/i.test(question)) return null
   const questions = history.filter(item => item.role === 'user').map(item => item.text)
@@ -106,6 +111,8 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     const question = body.question.trim()
     const history = Array.isArray(body.history) ? body.history : (body.previousQuestion ? [{ role: 'user', text: body.previousQuestion }] : [])
     const language = languageOf(question)
+    const languageAnswer = answerLanguagePreference(question)
+    if (languageAnswer) return json({ answer: languageAnswer, sources: [], mode: 'local' })
     const historyAnswer = answerHistoryQuestion(question, history)
     if (historyAnswer) return json({ answer: historyAnswer, sources: [], mode: 'local' })
     const resumeEmailAnswer = answerResumeEmail(question, history)
@@ -119,7 +126,7 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     }
     // Send only the selected public records and the current, minimized question.
     let result
-    try { result = await engine.answer({ question: redact(question), docs, history: history.map(item => ({ role: item.role, text: redact(item.text) })) }) } catch { result = null }
+    try { result = await engine.answer({ question: redact(question), docs, history: history.map(item => ({ role: item.role, text: redact(item.text) })), answerLanguage: language }) } catch { result = null }
     return json({
       answer: result?.text || localAnswer(docs, language),
       sources: sourcesFor(docs),
