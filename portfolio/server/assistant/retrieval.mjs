@@ -51,6 +51,35 @@ function projectListKind(question) {
   return /\bai\b/.test(words) || /एआई/.test(question) ? 'ai-projects' : 'project-list'
 }
 
+export function topProjectsAnswer(question, language) {
+  const words = normalize(question)
+  const asksForTop = (/\b(?:top|best|main|strongest|most important)\b/.test(words) || /(?:शीर्ष|मुख्य|सबसे अच्छे)/.test(question))
+    && /\b(?:projects?|project)\b/.test(words)
+  if (!asksForTop) return null
+  const projects = portfolioProjects.slice(0, 2)
+  const intro = language === 'hindi' ? 'रितेश के दो प्रमुख फीचर्ड प्रोजेक्ट हैं:'
+    : language === 'hinglish' ? 'Ritesh ke do main featured projects hain:'
+      : 'Two of Ritesh’s main featured projects are:'
+  return { answer: `${intro}\n${projects.map((project, index) => `${index + 1}. ${project.title} — ${project.description.split('.')[0]}.`).join('\n')}`,
+    docs: projects.map(project => byId(project.id)) }
+}
+
+export function ventureOsReasonAnswer(question, language) {
+  const words = normalize(question)
+  const venture = /\bventureos\b|\bventure os\b/.test(words)
+  const comparison = /\bsupabase\b/.test(words) && /\bmongodb\b/.test(words)
+  const asksWhy = /\b(?:why|reason|instead of|kyun|kyo|kyu)\b/.test(words) || /क्यों/.test(question)
+  if (!asksWhy || (!venture && !comparison)) return null
+  const specific = /\bsupabase\b/.test(words) || /\bpostgresql\b/.test(words)
+  const prefix = language === 'hindi' ? 'रितेश ने यह विकल्प व्यक्तिगत रूप से क्यों चुना, इसका कारण पोर्टफोलियो में दर्ज नहीं है। तकनीकी रूप से यह अनुमान है: '
+    : language === 'hinglish' ? 'Ritesh ka exact personal reason portfolio mein documented nahi hai. Technical inference: '
+      : 'Ritesh’s portfolio does not document his exact personal reason. This is a technical inference: '
+  const platform = 'VentureOS needs structured relational data, authentication, row-level security, storage, realtime features and permission-aware retrieval with pgvector. Supabase brings these PostgreSQL-backed capabilities together.'
+  const fullStack = 'Next.js supports the full-stack React application, TypeScript helps maintainability and type safety, and Tailwind CSS supports consistent responsive UI development.'
+  const mongo = /\bmongodb\b/.test(words) ? ' MongoDB could also work, but some of these capabilities would need separate services and configuration.' : ''
+  return { answer: prefix + (specific ? platform : `${fullStack} ${platform}`) + mongo, docs: [byId('ventureos')] }
+}
+
 export function combinedFactAnswer(question, language) {
   const facts = requestedFacts(question)
   if (facts.length < 2) return null
@@ -136,6 +165,8 @@ export function retrieve(question, history = []) {
     }
   }
   const direct = score(question)
+  if (topProjectsAnswer(question, languageOf(question))) return [byId('ventureos'), byId('videoxtract')]
+  if (ventureOsReasonAnswer(question, languageOf(question))) return [byId('ventureos')]
   const namedProject = direct.find(({ doc }) => projectIds.has(doc.id))
   if (namedProject) return [namedProject.doc]
   const listKind = projectListKind(question)

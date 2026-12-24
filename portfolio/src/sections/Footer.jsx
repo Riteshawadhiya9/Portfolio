@@ -1,6 +1,5 @@
 import React from 'react'
 import { FaGithub, FaXTwitter, FaLinkedin } from 'react-icons/fa6'
-import { SiGmail } from 'react-icons/si'
 import {  CustomPortfolio } from '../components/icons/CustomSocialIcons'
 import { motion } from 'framer-motion'
 
@@ -11,7 +10,6 @@ const social = [
   { Icon: FaLinkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/ritesh-awadhiya-ba97a23a2/" },
   { Icon: FaGithub, label: "GitHub", href: "https://github.com/Riteshawadhiya9" },
   { Icon: CustomPortfolio, label: "Portfolio", href: "https://codolio.com/profile/Riteshawadhiya" },
-  { Icon: SiGmail, label: "Email Ritesh", href: "mailto:ritesh26.dev@gmail.com" },
 ]
 
 

@@ -1,101 +1,81 @@
-import React, { useEffect } from 'react'
-import { useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useEffect, useRef } from 'react'
+import { useReducedMotion } from 'framer-motion'
 
+const colors = ['210,250,255', '83,224,220', '88,211,176']
 
+export default function ParticlesBackground() {
+  const canvasRef = useRef(null)
+  const reducedMotion = useReducedMotion()
 
-const ParticlesBackground = () => {
-
-const canvasRef = useRef(null);
-const reducedMotion = useReducedMotion();
-
-useEffect(()=>{
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    if (!ctx || reducedMotion) return;
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!ctx) return
 
     let particles = []
-    const particleCount = 60;
-    const color = ["rgba(255, 255, 255, 0.7)", "rgba(255, 255, 255, 0.5)", "rgba(255, 255, 255, 0.3)"]
+    let frame
+    let lastFrame = 0
+    let width = 0
+    let height = 0
 
-    class Particle {
-        constructor(){
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.radius = Math.random() * 2+1;
-            this.color = color[Math.floor(Math.random() * color.length)];
-            this.speedX = (Math.random() - 0.5) * 0.5;
-            this.speedY = (Math.random() - 0.5) * 0.5;
-        }
-        draw(){
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = this.color;
-            ctx.fillStyle = this.color;
-            ctx.fill();
-        }
-
-        update(){
-            this.x += this.speedX;
-            this.y += this.speedY;
-
-            if(this.x < 0) this.x = canvas.width;
-            if(this.x > canvas.width) this.x = 0;
-            if(this.y < 0) this.y = canvas.height;
-            if(this.y > canvas.height) this.y = 0;
-        
-
-            this.draw();
-        }
+    const createParticles = () => {
+      width = window.innerWidth
+      height = window.innerHeight
+      canvas.width = width
+      canvas.height = height
+      const count = width < 640 ? 34 : width < 1024 ? 55 : 78
+      particles = Array.from({ length: count }, (_, index) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: 0.6 + Math.random() * 1.45,
+        baseAlpha: 0.28 + Math.random() * 0.34,
+        phase: Math.random() * Math.PI * 2,
+        shimmer: 0.3 + Math.random() * 0.8,
+        color: colors[index % colors.length],
+        vx: index % 5 === 0 ? 0.35 + Math.random() * 0.45 : (Math.random() - 0.5) * 0.16,
+        vy: (Math.random() - 0.5) * 0.12,
+      }))
     }
 
-    function createParticles(){
-        particles = [];
-        for(let i=0; i<particleCount; i++){
-            particles.push(new Particle());
+    const draw = (time) => {
+      if (document.hidden) { frame = requestAnimationFrame(draw); return }
+      if (time - lastFrame < 33) { frame = requestAnimationFrame(draw); return }
+      const step = lastFrame ? Math.min((time - lastFrame) / 33, 2) : 1
+      lastFrame = time
+      ctx.clearRect(0, 0, width, height)
+      for (const particle of particles) {
+        if (!reducedMotion) {
+          particle.x += particle.vx * step
+          particle.y += particle.vy * step
+          if (particle.x > width + 3) particle.x = -3
+          if (particle.x < -3) particle.x = width + 3
+          if (particle.y > height + 3) particle.y = -3
+          if (particle.y < -3) particle.y = height + 3
         }
+        const shimmer = reducedMotion ? 0 : Math.sin(time * 0.0006 * particle.shimmer + particle.phase) * 0.12
+        const alpha = Math.max(0.16, Math.min(0.72, particle.baseAlpha + shimmer))
+        ctx.beginPath()
+        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(${particle.color},${alpha})`
+        ctx.fill()
+        if (particle.radius > 1.65) {
+          ctx.beginPath()
+          ctx.arc(particle.x, particle.y, particle.radius * 2.8, 0, Math.PI * 2)
+          ctx.fillStyle = `rgba(${particle.color},${alpha * 0.08})`
+          ctx.fill()
+        }
+      }
+      if (!reducedMotion) frame = requestAnimationFrame(draw)
     }
 
-    let resizeTimeout;
-    function handleResize(){
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            createParticles();
-        }, 150);
-    }
-    
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    createParticles();
-    
-    window.addEventListener('resize', handleResize);
-
-    let animationId;
-    function animate(){
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(particle => particle.update());
-        animationId = requestAnimationFrame(animate);
-    }
-    animate();
-
- 
+    createParticles()
+    frame = requestAnimationFrame(draw)
+    window.addEventListener('resize', createParticles)
     return () => {
-        cancelAnimationFrame(animationId);
-        clearTimeout(resizeTimeout);
-        window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', createParticles)
     }
+  }, [reducedMotion])
 
-},[reducedMotion])
-
-  return (
-   <canvas ref={canvasRef} className='fixed top-0 left-0 pointer-events-none z-0'
-           style={{display: 'block', width: '100vw', height: '100vh'}}>
-
-   </canvas>
-  )
+  return <canvas ref={canvasRef} aria-hidden="true" className="fixed inset-0 pointer-events-none z-0" style={{ width: '100vw', height: '100vh' }} />
 }
-
-export default ParticlesBackground

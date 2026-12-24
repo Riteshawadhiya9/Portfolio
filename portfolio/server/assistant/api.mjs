@@ -1,5 +1,5 @@
 import { createProviderEngine } from './providers.mjs'
-import { combinedFactAnswer, isInjection, languageOf, localAnswer, projectListAnswer, retrieve, sourcesFor } from './retrieval.mjs'
+import { combinedFactAnswer, isInjection, languageOf, localAnswer, projectListAnswer, retrieve, sourcesFor, topProjectsAnswer, ventureOsReasonAnswer } from './retrieval.mjs'
 
 const MAX_BODY = 65536
 const MAX_QUESTION = 500
@@ -123,7 +123,8 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     if (isInjection(question)) {
       return json({ answer: 'I can only help with public information about Ritesh’s portfolio.', sources: [], mode: 'local' })
     }
-    const curated = projectListAnswer(question, language) || combinedFactAnswer(question, language)
+    const curated = topProjectsAnswer(question, language) || ventureOsReasonAnswer(question, language)
+      || projectListAnswer(question, language) || combinedFactAnswer(question, language)
     if (curated) return json({ answer: curated.answer, sources: sourcesFor(curated.docs), mode: 'local' })
     if (!docs.length) {
       return json({ answer: localAnswer([], language), sources: sourcesFor([{ links: ['portfolio', 'linkedin'] }]), mode: 'local' })

@@ -28,6 +28,53 @@ test('all six projects retrieve their own records', () => {
   assert.equal(new Set(knowledge.map(doc => doc.id)).size, knowledge.length)
 })
 
+test('top project paraphrases return the first two featured projects without claiming a ranking', async () => {
+  const handle = createChatHandler({ env, engine: { answer: async () => { throw new Error('should use curated answer') } } })
+  for (const question of [
+    'Give his top 2 project', 'What are his top two projects?', "Which are Ritesh's best projects?",
+    'Show his main projects.', 'Tell me about his strongest projects.', 'What are his two most important projects?',
+    'Ritesh ke top 2 projects kya hain?', 'रितेश के मुख्य प्रोजेक्ट बताओ',
+  ]) {
+    const result = await (await handle(request({ question }))).json()
+    assert.equal(result.mode, 'local', question)
+    assert.match(result.answer, /main featured projects|main featured projects hain|प्रमुख फीचर्ड प्रोजेक्ट/, question)
+    assert.ok(result.answer.indexOf('VentureOS') < result.answer.indexOf('VideoXtract'), question)
+    assert.doesNotMatch(result.answer, /official|ranked|number one/i)
+  }
+})
+
+test('VentureOS rationale is explicitly an inference and does not dismiss MongoDB', async () => {
+  const handle = createChatHandler({ env, engine: { answer: async () => { throw new Error('should use curated answer') } } })
+  for (const question of [
+    'Why did he choose VentureOS?', 'Why did he build VentureOS?', 'Why did he use this stack for VentureOS?',
+    'Why Supabase in VentureOS?', 'Why PostgreSQL instead of MongoDB for VentureOS?',
+    'Why he use Supabase instead of MongoDB?', 'VentureOS ke liye Supabase kyun use kiya?',
+  ]) {
+    const result = await (await handle(request({ question }))).json()
+    assert.equal(result.mode, 'local', question)
+    assert.match(result.answer, /personal reason/i, question)
+    assert.match(result.answer, /inference/i, question)
+    assert.match(result.answer, /Supabase|PostgreSQL/i, question)
+    if (/MongoDB/.test(question)) assert.match(result.answer, /MongoDB could also work/)
+  }
+  const venture = localAnswer(retrieve('Explain VentureOS'), 'english')
+  assert.equal(venture.match(/full-stack startup ecosystem/g)?.length, 1)
+  assert.equal(venture.match(/Next\.js/g)?.length, 1)
+})
+
+test('public and resume email stay distinct, including a pronoun typo', async () => {
+  const handle = createChatHandler({ env, engine: { answer: async () => null } })
+  for (const question of ['Give me his email.', 'What is his public email?', 'What email can I use to contact him?', 'Give me her email.']) {
+    const result = await (await handle(request({ question }))).json()
+    assert.match(result.answer, /ritesh26\.dev@gmail\.com/, question)
+    assert.doesNotMatch(result.answer, /riteshawadhiya723@gmail\.com/, question)
+  }
+  for (const question of ['What email is written in his resume?', 'Give me the email mentioned in his CV.', 'Give me the resume email.']) {
+    const result = await (await handle(request({ question }))).json()
+    assert.match(result.answer, /riteshawadhiya723@gmail\.com/, question)
+  }
+})
+
 test('profile, education, skills, Hindi, Hinglish and follow-ups', () => {
   assert.equal(retrieve('Tell me about Ritesh')[0].id, 'profile')
   assert.equal(retrieve('Where did he study?')[0].id, 'education')

@@ -2,11 +2,23 @@ import React from "react";
 import ParticlesBackground from "../components/ParticlesBackground";
 import { motion, useReducedMotion } from "framer-motion";
 import ProjectMotionSurface from "../components/ProjectMotionSurface";
-import ProjectPlaceholder from "../assets/project-placeholder.svg";
+import ventureosPreview from "../assets/project-previews/ventureos.webp";
+import videoxtractPreview from "../assets/project-previews/videoxtract.webp";
+import gamingPreview from "../assets/project-previews/3d-gaming.webp";
+import krishiaiPreview from "../assets/project-previews/krishiai.webp";
+import researchmindPreview from "../assets/project-previews/researchmind.webp";
+import cortexPreview from "../assets/project-previews/cortexai.webp";
 import { portfolioProjects } from "../data/portfolioData.mjs";
 
-// Replace a project's image with an imported screenshot when available.
-const projectsData = portfolioProjects.map(project => ({ ...project, image: ProjectPlaceholder }))
+const previews = {
+  ventureos: ventureosPreview,
+  videoxtract: videoxtractPreview,
+  "3d-gaming": gamingPreview,
+  krishiai: krishiaiPreview,
+  researchmind: researchmindPreview,
+  cortexai: cortexPreview,
+};
+const projectsData = portfolioProjects.map(project => ({ ...project, image: previews[project.id] }))
 
 // Projects Section
 const Projects = () => {
@@ -104,9 +116,9 @@ const ProjectCard = ({
         {image ? (
           <motion.img
             src={image}
-            alt={image === ProjectPlaceholder ? "Screenshot coming soon" : title}
+            alt={`Conceptual preview for ${title}`}
             loading="lazy"
-            className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
             initial={{ scale: 1 }}
           />
         ) : (
@@ -120,6 +132,7 @@ const ProjectCard = ({
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
+        <span className="absolute bottom-2 right-2 rounded bg-slate-950/80 px-2 py-0.5 text-[10px] text-slate-200">Illustrative preview</span>
       </div>
 
       {/* Project Info */}

@@ -193,15 +193,8 @@ const records = [
 
 ]
 
-// Project cards and assistant answers share the portfolio's project data.
-export const knowledge = records.map(record => {
-  const project = portfolioProjects.find(item => item.id === record.id || (record.id === 'gaming' && item.id === '3d-gaming'))
-  if (!project) return record
-  return {
-    ...record,
-    text: project.description + ' ' + record.text + ' Technologies: ' + project.technologies.join(', ') + '.',
-  }
-})
+// Project records already contain curated descriptions and stack details.
+export const knowledge = records
 
 export const publicLinks = {
   ...profileLinks,
