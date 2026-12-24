@@ -73,6 +73,54 @@ test('approved phone is returned for English, Hindi, Hinglish and contextual con
   ])[0]?.id, 'contact')
 })
 
+test('combined questions include every requested verified fact', async () => {
+  let calls = 0
+  const handle = createChatHandler({ env, engine: { answer: async () => { calls++; return { text: 'unverified' } } } })
+  for (const [question, expected] of [
+    ["What is Ritesh's name and CGPA?", [/Ritesh Awadhiya/, /8\.5/]],
+    ['Tell me his education and technical skills.', [/B\.Tech/, /Technocrats Institute/, /React/]],
+    ['What is his name and contact number?', [/Ritesh Awadhiya/, /\+91-9301801200/]],
+    ['What is his CGPA and college?', [/8\.5/, /Technocrats Institute/]],
+    ['What is his surname and degree?', [/Awadhiya/, /B\.Tech/]],
+    ['Tell me his name, education and certifications.', [/Ritesh Awadhiya/, /B\.Tech/, /certif/i]],
+    ['रितेश का नाम और CGPA क्या है?', [/Ritesh Awadhiya/, /8\.5/]],
+    ['Ritesh ka naam aur CGPA kya hai?', [/Ritesh Awadhiya/, /8\.5/]],
+  ]) {
+    const result = await (await handle(request({ question }))).json()
+    assert.equal(result.mode, 'local', question)
+    for (const pattern of expected) assert.match(result.answer, pattern, question)
+    assert.ok(result.sources.length, question)
+  }
+  assert.equal(calls, 0)
+})
+
+test('project-list paraphrases use the six featured projects in portfolio order', async () => {
+  let calls = 0
+  const handle = createChatHandler({ env, engine: { answer: async () => { calls++; return { text: 'unverified' } } } })
+  const titles = ['VentureOS', 'VideoXtract', '3D Gaming Website', 'KrishiAI', 'ResearchMind', 'Cortex AI']
+  for (const question of [
+    'List all six featured projects.', 'What projects has Ritesh built?',
+    'Show me his portfolio projects.', 'Name all his projects.',
+    'Which projects are shown in his portfolio?', 'रितेश के सभी प्रोजेक्ट्स बताओ',
+    'Ritesh ke saare projects batao',
+  ]) {
+    const result = await (await handle(request({ question }))).json()
+    assert.equal(result.mode, 'local', question)
+    let position = -1
+    for (const title of titles) {
+      const next = result.answer.indexOf(title)
+      assert.ok(next > position, `${question}: ${title}`)
+      position = next
+    }
+    assert.ok(result.sources.length, question)
+  }
+  const ai = await (await handle(request({ question: 'Tell me about his AI projects.' }))).json()
+  assert.equal(ai.mode, 'local')
+  for (const title of titles.filter(title => title !== '3D Gaming Website')) assert.match(ai.answer, new RegExp(title))
+  assert.doesNotMatch(ai.answer, /3D Gaming Website/)
+  assert.equal(calls, 0)
+})
+
 test('project follow-ups stay on the latest topic and unknown choices are not invented', async () => {
   const handle = createChatHandler({ env: {} })
   const history = []
