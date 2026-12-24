@@ -3,6 +3,8 @@ import { isInjection, languageOf, localAnswer, retrieve, sourcesFor } from './re
 
 const MAX_BODY = 4096
 const MAX_QUESTION = 500
+const MAX_HISTORY_ITEMS = 8
+const MAX_HISTORY_TEXT = 400
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), {
   status,
   headers: {
@@ -59,6 +61,17 @@ export function redact(value) {
     .replace(/\+?\d[\d ()-]{8,}\d/g, '[number]')
 }
 
+function answerHistoryQuestion(question, history) {
+  if (!/\\b(?:what was|tell me|repeat|which was|what is)\\b.*\\b(?:question|ques)\\b|\\b(?:second|2nd|last|previous)\\s+(?:question|ques)\\b/i.test(question)) return null
+  const questions = history.filter(item => item.role === 'user').map(item => item.text)
+  const normalized = question.toLowerCase()
+  let index = questions.length - 1
+  if (/\\b(?:second last|2nd last|second-last|2nd-last)\\b/i.test(normalized)) index = questions.length - 2
+  else if (/\\b(?:second|2nd)\\b/i.test(normalized)) index = 1
+  if (index < 0 || !questions[index]) return 'I don’t have enough earlier questions in this chat to tell.'
+  return 'Your ' + (index === 1 ? 'second' : index === questions.length - 2 ? 'second-last' : 'last') + ' question was: “' + questions[index] + '”'
+}
+
 export function createChatHandler({ env = process.env, engine = createProviderEngine({ env }), limiter = createLimiter(), allowedOrigins } = {}) {
   return async (request, { visitor = 'unknown' } = {}) => {
     if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405, { Allow: 'POST' })
@@ -73,14 +86,20 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     if (!limiter(visitor)) return json({ error: 'Please wait a moment before trying again.' }, 429, { 'Retry-After': '60' })
     let body
     try { body = await readBody(request) } catch { return json({ error: 'Invalid or oversized request.' }, 400) }
+    const validHistory = body?.history === undefined || (Array.isArray(body.history) && body.history.length <= MAX_HISTORY_ITEMS
+      && body.history.every(item => item && typeof item === 'object' && ['user', 'assistant'].includes(item.role)
+        && validQuestion(item.text) && item.text.length <= MAX_HISTORY_TEXT))
     if (!body || typeof body !== 'object' || Array.isArray(body) || !validQuestion(body.question)
-      || (body.previousQuestion !== undefined && !validQuestion(body.previousQuestion))
-      || Object.keys(body).some(key => !['question', 'previousQuestion'].includes(key))) {
+      || (body.previousQuestion !== undefined && !validQuestion(body.previousQuestion)) || !validHistory
+      || Object.keys(body).some(key => !['question', 'previousQuestion', 'history'].includes(key))) {
       return json({ error: 'Please enter a shorter question.' }, 400)
     }
     const question = body.question.trim()
+    const history = Array.isArray(body.history) ? body.history : (body.previousQuestion ? [{ role: 'user', text: body.previousQuestion }] : [])
     const language = languageOf(question)
-    const docs = retrieve(question, body.previousQuestion || '')
+    const historyAnswer = answerHistoryQuestion(question, history)
+    if (historyAnswer) return json({ answer: historyAnswer, sources: [], mode: 'local' })
+    const docs = retrieve(question, history)
     if (isInjection(question)) {
       return json({ answer: 'I can only help with public information about Ritesh’s portfolio.', sources: [], mode: 'local' })
     }
@@ -89,7 +108,7 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     }
     // Send only the selected public records and the current, minimized question.
     let result
-    try { result = await engine.answer({ question: redact(question), docs }) } catch { result = null }
+    try { result = await engine.answer({ question: redact(question), docs, history: history.map(item => ({ role: item.role, text: redact(item.text) })) }) } catch { result = null }
     return json({
       answer: result?.text || localAnswer(docs, language),
       sources: sourcesFor(docs),
