@@ -62,12 +62,12 @@ export function redact(value) {
 }
 
 function answerHistoryQuestion(question, history) {
-  if (!/\\b(?:what was|tell me|repeat|which was|what is)\\b.*\\b(?:question|ques)\\b|\\b(?:second|2nd|last|previous)\\s+(?:question|ques)\\b/i.test(question)) return null
+  if (!/\b(?:what was|tell me|repeat|which was|what is)\b.*\b(?:question|ques)\b|\b(?:second|2nd|last|previous)\s+(?:question|ques)\b/i.test(question)) return null
   const questions = history.filter(item => item.role === 'user').map(item => item.text)
   const normalized = question.toLowerCase()
   let index = questions.length - 1
-  if (/\\b(?:second last|2nd last|second-last|2nd-last)\\b/i.test(normalized)) index = questions.length - 2
-  else if (/\\b(?:second|2nd)\\b/i.test(normalized)) index = 1
+  if (/\b(?:second last|2nd last|second-last|2nd-last|last 2nd|last second)\b/i.test(normalized)) index = questions.length - 2
+  else if (/\b(?:second|2nd)\b/i.test(normalized)) index = 1
   if (index < 0 || !questions[index]) return 'I don’t have enough earlier questions in this chat to tell.'
   return 'Your ' + (index === 1 ? 'second' : index === questions.length - 2 ? 'second-last' : 'last') + ' question was: “' + questions[index] + '”'
 }
