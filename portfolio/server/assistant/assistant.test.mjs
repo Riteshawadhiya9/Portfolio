@@ -151,6 +151,35 @@ test('project follow-ups stay on the latest topic and unknown choices are not in
   ])[0].id, 'skills')
 })
 
+test('Hinglish project pronouns keep the latest project ahead of generic skills', async () => {
+  const handle = createChatHandler({ env: {} })
+  for (const [first, followUp, id, expected] of [
+    ['Explain VentureOS.', 'Iske main technologies kya hain?', 'ventureos', /Next\.js.*TypeScript.*Supabase.*PostgreSQL.*pgvector/i],
+    ['Explain VideoXtract.', 'Isme Whisper ka use kaise hota hai?', 'videoxtract', /Whisper.*audio.*text/i],
+    ['Tell me about KrishiAI.', 'Iske main features kya hain?', 'krishiai', /crop diseases.*weather.*inventory/i],
+    ['Explain ResearchMind.', 'Isme kaunse tools use hue hain?', 'researchmind', /Mistral.*Tavily/i],
+    ['Explain Cortex AI.', 'Iska frontend kis technology se bana hai?', 'cortex', /Next\.js.*TypeScript.*Tailwind CSS/i],
+    ['Explain the 3D Gaming Website.', 'Isme kaunse technologies use hue hain?', 'gaming', /React.*Vite.*Tailwind CSS/i],
+  ]) {
+    const initial = await (await handle(request({ question: first }))).json()
+    const history = [{ role: 'user', text: first }, { role: 'assistant', text: initial.answer.slice(0, 400) }]
+    assert.equal(retrieve(followUp, history)[0]?.id, id, followUp)
+    const result = await (await handle(request({ question: followUp, history }))).json()
+    assert.equal(result.mode, 'local', followUp)
+    assert.match(result.answer, expected, followUp)
+    assert.ok(result.sources.length, followUp)
+  }
+  for (const followUp of ['uske main technologies kya hain?', 'uska tech stack kya hai?',
+    'usme kaunse tools hain?', 'is project mein kaunse tools hain?', 'us project mein kaunse tools hain?',
+    'इसके मुख्य technologies क्या हैं?']) {
+    assert.equal(retrieve(followUp, [{ role: 'user', text: 'Explain VentureOS.' }])[0]?.id, 'ventureos', followUp)
+  }
+  assert.equal(retrieve('Iske main technologies kya hain?', [
+    { role: 'user', text: 'Explain VentureOS.' }, { role: 'user', text: 'Explain ResearchMind.' },
+  ])[0]?.id, 'researchmind')
+  assert.equal(retrieve('What technologies does he know?', [{ role: 'user', text: 'Explain VentureOS.' }])[0]?.id, 'skills')
+})
+
 test('current CGPA is 8.5 and portfolio identity and credentials remain answerable', async () => {
   const handle = createChatHandler({ env: {} })
   for (const [question, expected] of [

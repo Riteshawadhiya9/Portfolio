@@ -23,6 +23,8 @@ export function languageOf(question) {
 const projectIds = new Set(['ventureos', 'videoxtract', 'gaming', 'krishiai', 'researchmind', 'cortex'])
 const aiProjectIds = new Set(['ventureos', 'videoxtract', 'krishiai', 'researchmind', 'cortexai'])
 const projectFollowUp = /^(?:(?:which|what) (?:technologies|tech(?:nology| stack)?|tools|frameworks|languages) (?:did (?:he|ritesh) use|were used|does (?:he|it) use)|what (?:was|is) (?:its|the) (?:architecture|tech stack)|how (?:does|did) (?:it|that) work|why did (?:he|ritesh) (?:choose|use) (?:them|those|it|that)|what challenges did (?:he|ritesh) face|explain (?:that|it|this) (?:in simple words|simply)|tell me more|more|what about it|aur batao|uske baare mein|iske baare mein)/i
+const projectPronoun = /^(?:(?:iske|iska|isme|uske|uska|usme)\b|(?:is|us) project mein\b|इसके|इसका|इसमें|उसके|उसका|उसमें|इस प्रोजेक्ट में|उस प्रोजेक्ट में)/i
+const isProjectFollowUp = question => projectFollowUp.test(question.trim()) || projectPronoun.test(question.trim())
 
 const byId = id => knowledge.find(doc => doc.id === id)
 
@@ -140,12 +142,12 @@ export function retrieve(question, history = []) {
   if (listKind) return [byId(listKind)]
   const facts = requestedFacts(question)
   if (facts.length > 1) return combinedFactAnswer(question, languageOf(question)).docs
-  if (projectFollowUp.test(question.trim())) {
+  if (isProjectFollowUp(question)) {
     for (const turn of recentUser) {
       const prior = score(turn.text)
       const project = prior.find(({ doc }) => projectIds.has(doc.id))
       if (project) return [project.doc]
-      if (prior.length && !projectFollowUp.test(turn.text.trim())) break
+      if (prior.length && !isProjectFollowUp(turn.text)) break
     }
   }
   if (direct.length) return direct.slice(0, 2).map(({ doc }) => doc)
