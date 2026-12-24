@@ -47,6 +47,77 @@ test('contact answers include the public email and its approved mailto link', ()
   assert.equal(sourcesFor(docs)[0].url, 'mailto:ritesh26.dev@gmail.com')
 })
 
+test('approved phone is returned for English, Hindi, Hinglish and contextual contact questions', async () => {
+  let calls = 0
+  const handle = createChatHandler({ env, engine: { answer: async () => { calls++; return { text: 'unverified' } } } })
+  for (const [question, history] of [
+    ["What is Ritesh's contact number?", []],
+    ['Is there any phone number available?', []],
+    ['How can I call Ritesh?', []],
+    ['रितेश का फोन नंबर क्या है?', []],
+    ['Ritesh ka phone number kya hai?', []],
+    ['Is there any available?', [{ role: 'user', text: 'How can I contact Ritesh?' }]],
+  ]) {
+    const result = await (await handle(request({ question, history }))).json()
+    assert.equal(result.mode, 'local', question)
+    assert.match(result.answer, /\+91-9301801200/, question)
+    assert.match(result.answer, /ritesh26\.dev@gmail\.com/, question)
+    assert.ok(result.sources.some(source => source.url === 'mailto:ritesh26.dev@gmail.com'))
+    assert.ok(result.sources.some(source => source.url.includes('linkedin.com')))
+    assert.ok(result.sources.some(source => source.url.includes('github.com')))
+  }
+  assert.equal(calls, 0)
+  assert.notEqual(retrieve('Is there any available?', [
+    { role: 'user', text: 'How can I contact Ritesh?' },
+    { role: 'user', text: 'Is he available for internships?' },
+  ])[0]?.id, 'contact')
+})
+
+test('project follow-ups stay on the latest topic and unknown choices are not invented', async () => {
+  const handle = createChatHandler({ env: {} })
+  const history = []
+  for (const [question, expected] of [
+    ['Explain VentureOS.', /startup ecosystem/],
+    ['Which technologies did he use?', /Supabase Auth/],
+    ['Why did he choose them?', /couldn't verify why/],
+    ['What challenges did he face?', /couldn't verify which challenges/],
+    ['Explain that in simple words.', /startup ecosystem/],
+    ['What is its architecture?', /PostgreSQL policies/],
+  ]) {
+    const result = await (await handle(request({ question, history }))).json()
+    assert.match(result.answer, expected, question)
+    history.push({ role: 'user', text: question }, { role: 'assistant', text: result.answer.slice(0, 400) })
+  }
+  for (const [name, id, stack] of [['VideoXtract', 'videoxtract', /ChromaDB/],
+    ['3D Gaming Website', 'gaming', /React, Vite/], ['KrishiAI', 'krishiai', /Firebase Auth/],
+    ['ResearchMind', 'researchmind', /Tavily/], ['Cortex AI', 'cortex', /Next\.js/]]) {
+    assert.equal(retrieve('Explain ' + name)[0].id, id)
+    const result = await (await handle(request({ question: 'Which technologies did he use?',
+      history: [{ role: 'user', text: 'Explain ' + name }] }))).json()
+    assert.equal(result.mode, 'local')
+    assert.match(result.answer, stack, name)
+  }
+  assert.equal(retrieve('Which technologies did he use?', [
+    { role: 'user', text: 'Explain VentureOS' },
+    { role: 'user', text: 'How can I contact Ritesh?' },
+  ])[0].id, 'skills')
+})
+
+test('current CGPA is 8.5 and portfolio identity and credentials remain answerable', async () => {
+  const handle = createChatHandler({ env: {} })
+  for (const [question, expected] of [
+    ['What is his surname?', /Awadhiya/],
+    ['What is his current CGPA?', /8\.5/],
+    ['What is his academic background?', /8\.5/],
+    ['What certifications does he have?', /ServiceNow Certified Implementation Specialist/],
+    ['What are his career interests?', /Generative AI/],
+  ]) {
+    const result = await (await handle(request({ question }))).json()
+    assert.match(result.answer, expected, question)
+    assert.doesNotMatch(result.answer, /current CGPA is 7\.5/i)
+  }
+})
+
 test('external generation is opt-in and OpenRouter requires a free variant', () => {
   assert.deepEqual(configuredProviders({}), [])
   assert.deepEqual(configuredProviders({ ...env, AI_ENABLE_EXTERNAL: 'false' }), [])

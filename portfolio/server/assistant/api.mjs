@@ -126,11 +126,23 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     if (!docs.length) {
       return json({ answer: localAnswer([], language), sources: sourcesFor([{ links: ['portfolio', 'linkedin'] }]), mode: 'local' })
     }
+    // Keep approved contact details exact, including the public phone number.
+    if (docs.some(doc => doc.id === 'contact')) {
+      return json({ answer: localAnswer(docs.filter(doc => doc.id === 'contact'), language, question), sources: sourcesFor(docs), mode: 'local' })
+    }
+    if (docs[0]?.id === 'education' && /\b(?:cgpa|gpa|grade)\b/i.test(question)) {
+      return json({ answer: localAnswer([docs[0]], language, question), sources: sourcesFor([docs[0]]), mode: 'local' })
+    }
+    // Project facts and undocumented personal decisions are safer as curated answers.
+    if (docs[0]?.technologies && (/\b(?:challenges?|difficulties|problems? faced|technologies|technology|tech|stack|tools|frameworks|architecture|simple words|simply)\b/i.test(question)
+      || /\bwhy (?:did (?:he|ritesh) (?:choose|use)|were (?:they|these|those) chosen)/i.test(question))) {
+      return json({ answer: localAnswer(docs, language, question), sources: sourcesFor(docs), mode: 'local' })
+    }
     // Send only the selected public records and the current, minimized question.
     let result
     try { result = await engine.answer({ question: redact(question), docs, history: history.map(item => ({ role: item.role, text: redact(item.text) })), answerLanguage: language }) } catch { result = null }
     return json({
-      answer: result?.text || localAnswer(docs, language),
+      answer: result?.text || localAnswer(docs, language, question),
       sources: sourcesFor(docs),
       mode: result?.text ? 'ai' : 'local',
     })

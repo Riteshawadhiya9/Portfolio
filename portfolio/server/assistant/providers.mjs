@@ -44,7 +44,7 @@ export async function generate(name, env, { question, docs, history = [], answer
   const def = definitions[name]
   const key = env[def.key].trim()
   const model = env[def.model].trim()
-  const context = docs.map(doc => doc.title + ': ' + doc.text).join('\n').slice(0, 3500)
+  const context = docs.map(doc => [doc.title + ': ' + doc.text, doc.technologies, doc.architecture].filter(Boolean).join('\n')).join('\n').slice(0, 3500)
   const chatHistory = history.slice(-6).map(item => ({ role: item.role, text: item.text.slice(0, 300) }))
   const input = JSON.stringify({ publicContext: context, chatHistory, answerLanguage, question })
   let url = def.url
