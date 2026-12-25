@@ -1,5 +1,4 @@
 import React from 'react'
-import ParticlesBackground from '../components/ParticlesBackground'
 import { FaJava, FaHtml5, FaCss3, FaJs, FaReact, FaNodeJs, FaGitAlt , FaPython } from 'react-icons/fa'
 import { SiMongodb, SiNextdotjs, SiExpress, SiSupabase, SiLangchain, SiLanggraph } from 'react-icons/si'
 import { LuDatabase } from 'react-icons/lu'
@@ -37,7 +36,6 @@ const Skills = () => {
     id='skills'
     className='min-h-screen w-full py-20 px-4 flex flex-col items-center justify-center relative bg-black text-white overflow-hidden'>
 
-      <ParticlesBackground/>
 
       <div className='absolute inset-0 pointer-events-none'>
 

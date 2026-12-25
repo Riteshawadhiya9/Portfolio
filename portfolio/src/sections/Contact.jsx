@@ -1,8 +1,8 @@
 import React, { useRef, useState } from "react";
-import ParticlesBackground from "../components/ParticlesBackground";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
-import Astra from "../assets/astra.png";
+import contact480 from "../assets/contact-480.webp";
+import contact800 from "../assets/contact-800.webp";
 
 const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_TEMPLATE_ID;
@@ -75,7 +75,6 @@ const Contact = () => {
       id="contact"
       className="w-full min-h-screen relative bg-black overflow-hidden text-white py-20 px-6 md:px-20 flex flex-col md:flex-row items-center gap-10"
     >
-      <ParticlesBackground />
 
       <div className="relative z-10 w-full flex flex-col md:flex-row items-center gap-10">
         <motion.div
@@ -85,7 +84,8 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
         >
           <motion.img
-            src={Astra}
+            src={contact800} srcSet={`${contact480} 480w, ${contact800} 800w`} sizes="(min-width: 768px) 560px, 288px"
+            width="800" height="800" loading="lazy" decoding="async"
             alt="Contact"
             className="w-72 md:w-140 rounded-2xl shadow-lg object-cover"
             animate={{

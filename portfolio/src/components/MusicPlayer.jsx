@@ -128,6 +128,7 @@ const MusicPlayer = () => {
       <audio
         ref={audioRef}
         src={currentSong.url}
+        preload="none"
         crossOrigin="anonymous"
       />
 

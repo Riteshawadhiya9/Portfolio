@@ -1,0 +1,50 @@
+.particle-field {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.particle-layer {
+  position: absolute;
+  inset: -24px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  will-change: transform, opacity;
+  animation: particle-drift 55s ease-in-out infinite alternate;
+}
+
+.particle-layer-one { background-image: url('../assets/starfield/desktop-0.svg'); }
+.particle-layer-two {
+  background-image: url('../assets/starfield/desktop-1.svg');
+  animation: particle-diagonal 70s ease-in-out infinite alternate;
+}
+.particle-layer-three {
+  background-image: url('../assets/starfield/desktop-2.svg');
+  animation: particle-drift 80s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes particle-drift {
+  from { transform: translate3d(-10px, 0, 0); opacity: .85; }
+  to { transform: translate3d(10px, 0, 0); opacity: 1; }
+}
+@keyframes particle-diagonal {
+  from { transform: translate3d(-10px, -9px, 0); opacity: 1; }
+  to { transform: translate3d(10px, 9px, 0); opacity: .84; }
+}
+
+@media (max-width: 1023px) {
+  .particle-layer-one { background-image: url('../assets/starfield/tablet-0.svg'); }
+  .particle-layer-two { background-image: url('../assets/starfield/tablet-1.svg'); }
+  .particle-layer-three { background-image: url('../assets/starfield/tablet-2.svg'); }
+}
+@media (max-width: 639px) {
+  .particle-layer-one { background-image: url('../assets/starfield/mobile-0.svg'); }
+  .particle-layer-two { background-image: url('../assets/starfield/mobile-1.svg'); }
+  .particle-layer-three { background-image: url('../assets/starfield/mobile-2.svg'); }
+}
+@media (prefers-reduced-motion: reduce), (update: slow), (prefers-reduced-data: reduce) {
+  .particle-layer { animation: none; will-change: auto; }
+}

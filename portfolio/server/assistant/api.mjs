@@ -1,5 +1,5 @@
 import { createProviderEngine } from './providers.mjs'
-import { combinedFactAnswer, isInjection, languageOf, localAnswer, projectDetailAnswer, projectListAnswer, retrieve, sourcesFor, topProjectsAnswer, ventureOsReasonAnswer } from './retrieval.mjs'
+import { combinedFactAnswer, isInjection, languageOf, localAnswer, localFallback, projectDetailAnswer, projectListAnswer, retrieve, sourcesFor, topProjectsAnswer, ventureOsReasonAnswer } from './retrieval.mjs'
 
 const MAX_BODY = 65536
 const MAX_QUESTION = 500
@@ -148,11 +148,8 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     // Send only the selected public records and the current, minimized question.
     let result
     try { result = await engine.answer({ question: redact(question), docs, history: history.map(item => ({ role: item.role, text: redact(item.text) })), answerLanguage: language }) } catch { result = null }
-    return json({
-      answer: result?.text || localAnswer(docs, language, question),
-      sources: sourcesFor(docs),
-      mode: result?.text ? 'ai' : 'local',
-    })
+    if (!result?.text) return json(localFallback(question, history))
+    return json({ answer: result.text, sources: sourcesFor(docs), mode: 'ai' })
   }
 }
 import { greetingAnswer } from '../../src/data/assistantGreeting.mjs'

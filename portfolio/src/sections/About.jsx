@@ -1,7 +1,7 @@
 import React from 'react'
-import ParticlesBackground from '../components/ParticlesBackground'
 import { motion, useReducedMotion } from 'framer-motion'
-import me from '../assets/me.jpg'
+import about480 from '../assets/about-480.webp'
+import about800 from '../assets/about-800.webp'
 import { portfolioProfile } from '../data/portfolioData.mjs'
 
 const About = () => {
@@ -22,7 +22,6 @@ const glows = [
   return (
    <section id='about' className='min-h-screen w-full flex items-center justify-center bg-black relative text-white overflow-hidden'>
 
-    <ParticlesBackground/>
 
     <div className='absolute inset-0 pointer-events-none'>
       {glows.map((c,i) => (
@@ -47,7 +46,8 @@ const glows = [
         transition={{type:"spring" , stiffness:200 , damping:18}}
         
         >
-          <img src={me} alt="profile_pic" className='absolute inset-0'/>
+          <img src={about800} srcSet={`${about480} 480w, ${about800} 800w`} sizes="360px"
+            width="800" height="1067" loading="lazy" decoding="async" alt="Ritesh Awadhiya" className='absolute inset-0'/>
         </motion.div>
 
         <div className='flex-1 flex flex-col justify-center text-center md:text-left'>

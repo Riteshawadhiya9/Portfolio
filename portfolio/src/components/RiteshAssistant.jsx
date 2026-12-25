@@ -123,8 +123,16 @@ export default function RiteshAssistant() {
         role: 'assistant', text: data.answer, sources: Array.isArray(data.sources) ? data.sources : [], mode: data.mode,
       }].slice(-MAX_MESSAGES))
     } catch {
+      // Load the public FAQ only when the API cannot be reached.
+      let fallback
+      try {
+        const { localFallback } = await import('../../server/assistant/retrieval.mjs')
+        fallback = localFallback(question, history)
+      } catch {
+        fallback = { answer: 'Sorry, I couldn’t reach the assistant. Please try again in a moment.', sources: [] }
+      }
       if (!controller.signal.aborted) setMessages(old => [...old, {
-        role: 'assistant', text: 'Sorry, I couldn’t reach the assistant. Please try again in a moment.',
+        role: 'assistant', text: fallback.answer, sources: fallback.sources, mode: 'local',
       }].slice(-MAX_MESSAGES))
     } finally {
       if (pending.current === controller) { pending.current = null; setLoading(false) }

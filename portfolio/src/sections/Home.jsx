@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import ParticlesBackground from "../components/ParticlesBackground";
 import { motion, scale, transform } from "framer-motion";
 import { useMemo } from "react";
 import { FaGithub, FaXTwitter, FaLinkedin } from 'react-icons/fa6'
 import { CustomDiscord, CustomInstagram, CustomTiktok, CustomPortfolio, CustomEmail } from '../components/icons/CustomSocialIcons'
-import avator from "../assets/avator.png";
+import avatar480 from "../assets/avatar-480.webp";
+import avatar800 from "../assets/avatar-800.webp";
+import avatar1024 from "../assets/avatar-1024.webp";
 import { portfolioProfile } from "../data/portfolioData.mjs";
 
 
@@ -52,7 +53,6 @@ useEffect(()=>{
       id="home"
       className="w-full min-h-screen relative bg-black overflow-hidden"
     >
-      <ParticlesBackground />
 
       <div className="absolute inset-0">
         <div className="absolute -top-32 -left-32 w-[70vw] sm:w-[50vw] md:w-[40vw] h-[70vw] sm:h-[50vw] md:h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-gradient-to-r from-[#302b63] via-[#00bf8f] to-[#1cd8d2] opacity-30 sm:opacity-20 md:opacity-10 blur-[100px] sm:blur-[130px] md:blur-[150px] animate-pulse"></div>
@@ -148,7 +148,9 @@ useEffect(()=>{
           /> */}
 
 
-          <motion.img src={avator} alt="Ritesh_Awadhiya" 
+          <motion.img src={avatar800} srcSet={`${avatar480} 480w, ${avatar800} 800w, ${avatar1024} 1024w`}
+          sizes="(min-width: 1024px) 45vw, 100vw" width="1024" height="1536"
+          fetchPriority="high" decoding="async" alt="Ritesh Awadhiya"
           
           className='w-full object-contain select-none pointer-events-none'
           style = {{

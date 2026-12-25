@@ -1,5 +1,4 @@
 import React from "react";
-import ParticlesBackground from "../components/ParticlesBackground";
 import { motion, useReducedMotion } from "framer-motion";
 import ProjectMotionSurface from "../components/ProjectMotionSurface";
 import ventureosPreview from "../assets/project-previews/ventureos.webp";
@@ -18,7 +17,15 @@ const previews = {
   researchmind: researchmindPreview,
   cortexai: cortexPreview,
 };
-const projectsData = portfolioProjects.map(project => ({ ...project, image: previews[project.id] }))
+const smallPreviews = import.meta.glob('../assets/project-previews/*-480.webp', { eager: true, query: '?url', import: 'default' })
+const previewFiles = { ventureos: 'ventureos', videoxtract: 'videoxtract', '3d-gaming': '3d-gaming', krishiai: 'krishiai', researchmind: 'researchmind', cortexai: 'cortexai' }
+const widePreviews = new Set(['ventureos', '3d-gaming', 'krishiai'])
+const projectsData = portfolioProjects.map(project => ({
+  ...project,
+  image: previews[project.id],
+  smallImage: smallPreviews[`../assets/project-previews/${previewFiles[project.id]}-480.webp`],
+  imageHeight: widePreviews.has(project.id) ? 384 : 540,
+}))
 
 // Projects Section
 const Projects = () => {
@@ -29,7 +36,6 @@ const Projects = () => {
       id="projects"
       className="min-h-screen w-full py-32 px-6 flex flex-col items-center justify-center relative bg-black text-white overflow-hidden"
     >
-      <ParticlesBackground />
 
       {/* Animated Background Effects */}
       <div className="absolute inset-0 pointer-events-none">
@@ -75,6 +81,8 @@ const Projects = () => {
                 <ProjectMotionSurface>
                   <ProjectCard
                     image={project.image}
+                    smallImage={project.smallImage}
+                    imageHeight={project.imageHeight}
                     title={project.title}
                     description={project.description}
                     technologies={project.technologies}
@@ -94,6 +102,8 @@ const Projects = () => {
 // Project Card Component
 const ProjectCard = ({
   image,
+  smallImage,
+  imageHeight,
   title,
   description,
   technologies,
@@ -118,6 +128,9 @@ const ProjectCard = ({
         {image ? (
           <motion.img
             src={image}
+            srcSet={`${smallImage} 480w, ${image} 960w`}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            width="960" height={imageHeight} decoding="async"
             alt={title === "VentureOS" ? "VentureOS landing page showing its startup workspace" : isScreenshot ? `Screenshot of the ${title} live website` : `Illustration of ${title}`}
             loading="lazy"
             className={`w-full h-full ${isScreenshot ? "object-contain lg:object-cover" : "object-cover"} group-hover:scale-110 transition-transform duration-500`}

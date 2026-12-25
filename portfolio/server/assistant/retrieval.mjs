@@ -259,3 +259,20 @@ export function localAnswer(docs, language, question = '') {
   return docs.map((doc) => language === 'hindi' ? (hindiAnswers[doc.id] || doc.hi || doc.text)
     : language === 'hinglish' ? (doc.hi || doc.text) : doc.text).join('\n\n')
 }
+
+// Public, deterministic fallback shared with the browser's offline error path.
+export function localFallback(question, history = []) {
+  const language = languageOf(question)
+  if (isInjection(question)) return {
+    answer: 'I can only help with public information about Ritesh’s portfolio.', sources: [], mode: 'local',
+  }
+  const docs = retrieve(question, history)
+  const detail = projectDetailAnswer(question, docs, language)
+  const curated = topProjectsAnswer(question, language) || ventureOsReasonAnswer(question, language, history)
+    || projectListAnswer(question, language) || combinedFactAnswer(question, language)
+  return {
+    answer: detail || curated?.answer || localAnswer(docs, language, question),
+    sources: sourcesFor(curated?.docs || docs),
+    mode: 'local',
+  }
+}
