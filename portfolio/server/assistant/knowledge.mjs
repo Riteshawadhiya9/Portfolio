@@ -85,7 +85,7 @@ const records = [
   {
     id: 'researchmind',
     title: 'ResearchMind',
-    aliases: ['researchmind', 'research mind', 'research assistant', 'tavily', 'critic'],
+    aliases: ['researchmind', 'research mind', 'research assistant', 'tavily', 'critic', 'langgraph'],
     text: 'ResearchMind is a multi-agent research assistant with search, reader, writer and critic workflows. It uses Mistral and Tavily to gather information, produce structured reports with sources and evaluate report quality through a Streamlit interface. Its stack includes Python and LangChain.',
     technologies: 'Python, LangChain, LangGraph, Mistral, Tavily, BeautifulSoup and Streamlit.',
     architecture: 'Tavily gathers sources, a reader extracts page content, a writer drafts a sourced report with Mistral, and a critic evaluates its quality. Streamlit provides the interface.',

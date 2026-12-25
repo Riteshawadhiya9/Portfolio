@@ -20,6 +20,28 @@ const request = (body, origin = 'http://localhost:5173') => new Request('http://
   method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: JSON.stringify(body),
 })
 
+test('README project details explain problems, workflows and undocumented motives', async () => {
+  const handle = createChatHandler({ env, engine: { answer: async () => { throw new Error('unexpected provider call') } } })
+  for (const [question, expected] of [
+    ['What problem does KrishiAI solve?', /crop disease/i],
+    ['How does KrishiAI work?', /Firebase|OpenWeatherMap/],
+    ['Why did Ritesh build KrishiAI?', /technical inference/i],
+    ['How does Whisper work in VideoXtract?', /transcribes|speech to text/i],
+    ['What problem does VentureOS solve?', /fragmented/i],
+    ['Why was VentureOS built?', /technical inference/i],
+    ['What is the architecture of VentureOS?', /row-level security/i],
+    ['How does ResearchMind work?', /Tavily/i],
+    ['What is the role of LangGraph?', /workflow/i],
+    ['What is Cortex AI architecture?', /backend integrations are unconfirmed/i],
+    ['Which technology was used for the 3D Gaming Website?', /React/i],
+    ['What challenges did Ritesh face in KrishiAI?', /couldn't verify which challenges/i],
+  ]) {
+    const result = await (await handle(request({ question }))).json()
+    assert.match(result.answer, expected, question)
+    assert.ok(result.sources.length, question)
+  }
+})
+
 test('all six projects retrieve their own records', () => {
   for (const [name, id] of [['VentureOS', 'ventureos'], ['VideoXtract', 'videoxtract'], ['3D Gaming Website', 'gaming'],
     ['KrishiAI', 'krishiai'], ['ResearchMind', 'researchmind'], ['Cortex AI', 'cortex']]) {
@@ -47,7 +69,7 @@ test('top project paraphrases return the first two featured projects without cla
 test('VentureOS rationale is explicitly an inference and does not dismiss MongoDB', async () => {
   const handle = createChatHandler({ env, engine: { answer: async () => { throw new Error('should use curated answer') } } })
   for (const question of [
-    'Why did he choose VentureOS?', 'Why did he build VentureOS?', 'Why did he use this stack for VentureOS?',
+    'Why did he choose VentureOS?', 'Why did he use this stack for VentureOS?',
     'Why Supabase in VentureOS?', 'Why PostgreSQL instead of MongoDB for VentureOS?',
     'Why he use Supabase instead of MongoDB?', 'Why did he use Supabase instead of MongoDB?',
     'Why PostgreSQL instead of MongoDB?', 'Why did he use Supabase?',

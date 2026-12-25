@@ -23,7 +23,7 @@ export default function ParticlesBackground() {
       height = window.innerHeight
       canvas.width = width
       canvas.height = height
-      const count = width < 640 ? 34 : width < 1024 ? 55 : 78
+      const count = width < 640 ? 38 : width < 1024 ? 61 : 86
       particles = Array.from({ length: count }, (_, index) => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -32,7 +32,7 @@ export default function ParticlesBackground() {
         phase: Math.random() * Math.PI * 2,
         shimmer: 0.3 + Math.random() * 0.8,
         color: colors[index % colors.length],
-        vx: index % 5 === 0 ? 0.35 + Math.random() * 0.45 : (Math.random() - 0.5) * 0.16,
+        vx: index % 2 === 0 ? (index % 4 === 0 ? 1 : -1) * (0.3 + Math.random() * 0.38) : (Math.random() - 0.5) * 0.14,
         vy: (Math.random() - 0.5) * 0.12,
       }))
     }
@@ -69,6 +69,7 @@ export default function ParticlesBackground() {
     }
 
     createParticles()
+      if (reducedMotion) draw(33)
     frame = requestAnimationFrame(draw)
     window.addEventListener('resize', createParticles)
     return () => {

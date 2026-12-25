@@ -80,7 +80,8 @@ const Projects = () => {
                     technologies={project.technologies}
                     links={project.links}
                     number={index + 1}
-                    isScreenshot={project.id === "3d-gaming" || project.id === "krishiai"}
+                    isScreenshot={["ventureos", "3d-gaming", "krishiai"].includes(project.id)}
+                    isDemo={project.id === "ventureos"}
                   />
                 </ProjectMotionSurface>
               </motion.div>
@@ -100,6 +101,7 @@ const ProjectCard = ({
   links,
   number,
   isScreenshot,
+  isDemo,
 }) => {
   return (
     <motion.div
@@ -118,7 +120,7 @@ const ProjectCard = ({
         {image ? (
           <motion.img
             src={image}
-            alt={isScreenshot ? `Screenshot of the ${title} live website` : `Conceptual preview for ${title}`}
+            alt={isDemo ? "VentureOS demo landing page showing its startup workspace" : isScreenshot ? `Screenshot of the ${title} live website` : `Conceptual preview for ${title}`}
             loading="lazy"
             className={`w-full h-full ${isScreenshot ? "object-contain lg:object-cover" : "object-cover"} group-hover:scale-110 transition-transform duration-500`}
             initial={{ scale: 1 }}
@@ -134,7 +136,7 @@ const ProjectCard = ({
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
-        <span className="absolute bottom-2 right-2 rounded bg-slate-950/80 px-2 py-0.5 text-[10px] text-slate-200">{isScreenshot ? "Live site screenshot" : "Illustrative preview"}</span>
+        <span className="absolute bottom-2 right-2 rounded bg-slate-950/80 px-2 py-0.5 text-[10px] text-slate-200">{isDemo ? "Demo screenshot" : isScreenshot ? "Live site screenshot" : "Illustrative preview"}</span>
       </div>
 
       {/* Project Info */}

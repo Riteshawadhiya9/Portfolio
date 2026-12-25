@@ -1,5 +1,6 @@
 import { knowledge, publicLinks, hindiAnswers } from './knowledge.mjs'
 import { portfolioProfile, portfolioProjects } from '../../src/data/portfolioData.mjs'
+import { projectDetails } from './projectDetails.mjs'
 
 const normalize = (value) => value.normalize('NFKC').toLowerCase()
   .replace(/\b(?:sirname|surename|surnam)\b/g, 'surname').replace(/\bwisper\b/g, 'whisper')
@@ -27,6 +28,28 @@ const projectPronoun = /^(?:(?:iske|iska|isme|uske|uska|usme)\b|(?:is|us) projec
 const isProjectFollowUp = question => projectFollowUp.test(question.trim()) || projectPronoun.test(question.trim())
 
 const byId = id => knowledge.find(doc => doc.id === id)
+
+export function projectDetailAnswer(question, docs, language) {
+  const doc = docs[0]
+  const detail = projectDetails[doc?.id]
+  if (!detail || language !== 'english') return null
+  const why = /\b(?:why|reason|challenges?|impact|contribution|contribute|future|improvements?)\b/i.test(question)
+  const problem = /\b(?:problem|purpose|solve|solves)\b/i.test(question)
+  const flow = /\b(?:architecture|how (?:does|did|is) .+ work|how does .+ work|how .+ works|whisper|langgraph)\b/i.test(question)
+  if (why && /\b(?:built|build|created|make)\b/i.test(question)) {
+    return `The README does not document Ritesh’s exact personal reason for building ${doc.title}. A technical inference based on its documented purpose is that it aims to address this problem. ${detail.problem}`
+  }
+  if (why && /\b(?:challenges?|impact|contribution|contribute|future|improvements?)\b/i.test(question)) {
+    if (/\bchallenges?\b/i.test(question)) return `I couldn't verify which challenges Ritesh personally faced while building ${doc.title}. ${detail.problem}`
+    return `The README does not establish Ritesh’s specific personal experience or measured impact for ${doc.title}. The documented scope is as follows. ${detail.problem}`
+  }
+  if (why && !/\b(?:supabase|postgresql|mongodb)\b/i.test(question) && doc.id !== 'ventureos') {
+    return `The README does not document Ritesh’s exact personal reason for choosing the technology. A technical inference is that ${doc.technologies} support the documented workflow. ${detail.flow}`
+  }
+  if (problem) return detail.problem
+  if (flow) return detail.flow
+  return null
+}
 
 function requestedFacts(question) {
   const facts = []
