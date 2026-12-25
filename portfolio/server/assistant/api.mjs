@@ -111,6 +111,8 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
       return json({ error: 'Please enter a shorter question.' }, 400)
     }
     const question = body.question.trim()
+    const greeting = greetingAnswer(question)
+    if (greeting) return json({ answer: greeting, sources: [], mode: 'local' })
     const history = Array.isArray(body.history) ? body.history : (body.previousQuestion ? [{ role: 'user', text: body.previousQuestion }] : [])
     const language = languageOf(question)
     const languageAnswer = answerLanguagePreference(question)
@@ -153,3 +155,4 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     })
   }
 }
+import { greetingAnswer } from '../../src/data/assistantGreeting.mjs'

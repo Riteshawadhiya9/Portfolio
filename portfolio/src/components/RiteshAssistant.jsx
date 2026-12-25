@@ -96,6 +96,12 @@ export default function RiteshAssistant() {
   async function send(value) {
     const question = value.trim()
     if (!question || question.length > 500 || pending.current) return
+      const greeting = greetingAnswer(question)
+      if (greeting) {
+        setMessages(old => [...old, { role: 'user', text: question }, { role: 'assistant', text: greeting }].slice(-MAX_MESSAGES))
+        setDraft('')
+        return
+      }
     const controller = new AbortController()
     pending.current = controller
     const asksAboutHistory = /\b(?:first|1st|second|2nd|last|previous)\b.*\b(?:question|ques)\b/i.test(question)
@@ -179,3 +185,4 @@ export default function RiteshAssistant() {
     </div>
   )
 }
+import { greetingAnswer } from '../data/assistantGreeting.mjs'

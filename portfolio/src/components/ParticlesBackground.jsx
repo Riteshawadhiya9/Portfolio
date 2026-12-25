@@ -23,23 +23,23 @@ export default function ParticlesBackground() {
       height = window.innerHeight
       canvas.width = width
       canvas.height = height
-      const count = width < 640 ? 38 : width < 1024 ? 61 : 86
+      const count = width < 640 ? 76 : width < 1024 ? 125 : 180
       particles = Array.from({ length: count }, (_, index) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: 0.6 + Math.random() * 1.45,
-        baseAlpha: 0.28 + Math.random() * 0.34,
+        radius: 0.55 + Math.random() * 1.6,
+        baseAlpha: 0.24 + Math.random() * 0.4,
         phase: Math.random() * Math.PI * 2,
         shimmer: 0.3 + Math.random() * 0.8,
         color: colors[index % colors.length],
-        vx: index % 2 === 0 ? (index % 4 === 0 ? 1 : -1) * (0.3 + Math.random() * 0.38) : (Math.random() - 0.5) * 0.14,
+        vx: (index % 2 === 0 ? 1 : -1) * (0.12 + Math.random() * 0.35),
         vy: (Math.random() - 0.5) * 0.12,
       }))
     }
 
     const draw = (time) => {
       if (document.hidden) { frame = requestAnimationFrame(draw); return }
-      if (time - lastFrame < 33) { frame = requestAnimationFrame(draw); return }
+      if (!reducedMotion && time - lastFrame < 33) { frame = requestAnimationFrame(draw); return }
       const step = lastFrame ? Math.min((time - lastFrame) / 33, 2) : 1
       lastFrame = time
       ctx.clearRect(0, 0, width, height)
@@ -68,13 +68,16 @@ export default function ParticlesBackground() {
       if (!reducedMotion) frame = requestAnimationFrame(draw)
     }
 
-    createParticles()
+    const refresh = () => {
+      createParticles()
       if (reducedMotion) draw(33)
-    frame = requestAnimationFrame(draw)
-    window.addEventListener('resize', createParticles)
+    }
+    refresh()
+    if (!reducedMotion) frame = requestAnimationFrame(draw)
+    window.addEventListener('resize', refresh)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('resize', createParticles)
+      window.removeEventListener('resize', refresh)
     }
   }, [reducedMotion])
 

@@ -33,6 +33,7 @@ export function projectDetailAnswer(question, docs, language) {
   const doc = docs[0]
   const detail = projectDetails[doc?.id]
   if (!detail || language !== 'english') return null
+  if (detail.readmeNotes && /\b(?:limitations?|limitations|deploy|deployment|authentication|database|api keys|requirements)\b/i.test(question)) return detail.readmeNotes
   const why = /\b(?:why|reason|challenges?|impact|contribution|contribute|future|improvements?)\b/i.test(question)
   const problem = /\b(?:problem|purpose|solve|solves)\b/i.test(question)
   const flow = /\b(?:architecture|how (?:does|did|is) .+ work|how does .+ work|how .+ works|whisper|langgraph)\b/i.test(question)

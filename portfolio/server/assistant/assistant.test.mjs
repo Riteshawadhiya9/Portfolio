@@ -20,6 +20,15 @@ const request = (body, origin = 'http://localhost:5173') => new Request('http://
   method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin }, body: JSON.stringify(body),
 })
 
+test('greetings work locally without calling a provider', async () => {
+  const handle = createChatHandler({ env: {}, engine: { answer: async () => { throw new Error('provider called') } } })
+  for (const question of ['hi', 'hello', 'hey', 'good morning', 'good evening', 'namaste', 'hi ji', 'नमस्ते']) {
+    const result = await (await handle(request({ question }))).json()
+    assert.equal(result.mode, 'local', question)
+    assert.match(result.answer, /Ritesh|रितेश/, question)
+  }
+})
+
 test('README project details explain problems, workflows and undocumented motives', async () => {
   const handle = createChatHandler({ env, engine: { answer: async () => { throw new Error('unexpected provider call') } } })
   for (const [question, expected] of [
