@@ -34,6 +34,7 @@ test('top project paraphrases return the first two featured projects without cla
     'Give his top 2 project', 'What are his top two projects?', "Which are Ritesh's best projects?",
     'Show his main projects.', 'Tell me about his strongest projects.', 'What are his two most important projects?',
     'Ritesh ke top 2 projects kya hain?', 'रितेश के मुख्य प्रोजेक्ट बताओ',
+    'Tell me about his two important projects.',
   ]) {
     const result = await (await handle(request({ question }))).json()
     assert.equal(result.mode, 'local', question)
@@ -48,7 +49,9 @@ test('VentureOS rationale is explicitly an inference and does not dismiss MongoD
   for (const question of [
     'Why did he choose VentureOS?', 'Why did he build VentureOS?', 'Why did he use this stack for VentureOS?',
     'Why Supabase in VentureOS?', 'Why PostgreSQL instead of MongoDB for VentureOS?',
-    'Why he use Supabase instead of MongoDB?', 'VentureOS ke liye Supabase kyun use kiya?',
+    'Why he use Supabase instead of MongoDB?', 'Why did he use Supabase instead of MongoDB?',
+    'Why PostgreSQL instead of MongoDB?', 'Why did he use Supabase?',
+    'VentureOS ke liye Supabase kyun use kiya?',
   ]) {
     const result = await (await handle(request({ question }))).json()
     assert.equal(result.mode, 'local', question)
@@ -56,6 +59,11 @@ test('VentureOS rationale is explicitly an inference and does not dismiss MongoD
     assert.match(result.answer, /inference/i, question)
     assert.match(result.answer, /Supabase|PostgreSQL/i, question)
     if (/MongoDB/.test(question)) assert.match(result.answer, /MongoDB could also work/)
+  }
+  for (const question of ['Why did he choose this stack?', 'Why did he use Supabase?']) {
+    const result = await (await handle(request({ question, history: [{ role: 'user', text: 'Explain VentureOS.' }] }))).json()
+    assert.match(result.answer, /technical inference/i, question)
+    assert.match(result.answer, /VentureOS/, question)
   }
   const venture = localAnswer(retrieve('Explain VentureOS'), 'english')
   assert.equal(venture.match(/full-stack startup ecosystem/g)?.length, 1)
@@ -69,7 +77,7 @@ test('public and resume email stay distinct, including a pronoun typo', async ()
     assert.match(result.answer, /ritesh26\.dev@gmail\.com/, question)
     assert.doesNotMatch(result.answer, /riteshawadhiya723@gmail\.com/, question)
   }
-  for (const question of ['What email is written in his resume?', 'Give me the email mentioned in his CV.', 'Give me the resume email.']) {
+  for (const question of ['What email is written in his resume?', 'Give me the email mentioned in his CV.', 'What email is mentioned in his CV?', 'Give me the resume email.']) {
     const result = await (await handle(request({ question }))).json()
     assert.match(result.answer, /riteshawadhiya723@gmail\.com/, question)
   }

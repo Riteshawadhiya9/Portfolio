@@ -53,7 +53,7 @@ function projectListKind(question) {
 
 export function topProjectsAnswer(question, language) {
   const words = normalize(question)
-  const asksForTop = (/\b(?:top|best|main|strongest|most important)\b/.test(words) || /(?:शीर्ष|मुख्य|सबसे अच्छे)/.test(question))
+  const asksForTop = (/\b(?:top|best|main|strongest|important)\b/.test(words) || /(?:शीर्ष|मुख्य|सबसे अच्छे)/.test(question))
     && /\b(?:projects?|project)\b/.test(words)
   if (!asksForTop) return null
   const projects = portfolioProjects.slice(0, 2)
@@ -64,12 +64,16 @@ export function topProjectsAnswer(question, language) {
     docs: projects.map(project => byId(project.id)) }
 }
 
-export function ventureOsReasonAnswer(question, language) {
+export function ventureOsReasonAnswer(question, language, history = []) {
   const words = normalize(question)
   const venture = /\bventureos\b|\bventure os\b/.test(words)
-  const comparison = /\bsupabase\b/.test(words) && /\bmongodb\b/.test(words)
+  const latestProject = [...history].reverse().filter(turn => turn.role === 'user')
+    .map(turn => portfolioProjects.find(project => normalize(turn.text).includes(normalize(project.title))))
+    .find(Boolean)
+  const followsVenture = latestProject?.id === 'ventureos' && /\b(?:this stack|that stack|these technologies|supabase|postgresql)\b/.test(words)
+  const architectureQuestion = /\bsupabase\b/.test(words) || (/\bpostgresql\b/.test(words) && /\bmongodb\b/.test(words))
   const asksWhy = /\b(?:why|reason|instead of|kyun|kyo|kyu)\b/.test(words) || /क्यों/.test(question)
-  if (!asksWhy || (!venture && !comparison)) return null
+  if (!asksWhy || (!venture && !followsVenture && !architectureQuestion)) return null
   const specific = /\bsupabase\b/.test(words) || /\bpostgresql\b/.test(words)
   const prefix = language === 'hindi' ? 'रितेश ने यह विकल्प व्यक्तिगत रूप से क्यों चुना, इसका कारण पोर्टफोलियो में दर्ज नहीं है। तकनीकी रूप से यह अनुमान है: '
     : language === 'hinglish' ? 'Ritesh ka exact personal reason portfolio mein documented nahi hai. Technical inference: '
@@ -166,7 +170,7 @@ export function retrieve(question, history = []) {
   }
   const direct = score(question)
   if (topProjectsAnswer(question, languageOf(question))) return [byId('ventureos'), byId('videoxtract')]
-  if (ventureOsReasonAnswer(question, languageOf(question))) return [byId('ventureos')]
+  if (ventureOsReasonAnswer(question, languageOf(question), turns)) return [byId('ventureos')]
   const namedProject = direct.find(({ doc }) => projectIds.has(doc.id))
   if (namedProject) return [namedProject.doc]
   const listKind = projectListKind(question)

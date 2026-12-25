@@ -123,7 +123,7 @@ export function createChatHandler({ env = process.env, engine = createProviderEn
     if (isInjection(question)) {
       return json({ answer: 'I can only help with public information about Ritesh’s portfolio.', sources: [], mode: 'local' })
     }
-    const curated = topProjectsAnswer(question, language) || ventureOsReasonAnswer(question, language)
+    const curated = topProjectsAnswer(question, language) || ventureOsReasonAnswer(question, language, history)
       || projectListAnswer(question, language) || combinedFactAnswer(question, language)
     if (curated) return json({ answer: curated.answer, sources: sourcesFor(curated.docs), mode: 'local' })
     if (!docs.length) {
