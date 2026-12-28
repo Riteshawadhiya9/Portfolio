@@ -1,290 +1,232 @@
 <div align="center">
 
-# ✦ Ritesh Awadhiya — Portfolio
+# Ritesh Awadhiya
 
-**A modern, immersive personal portfolio built with React + Vite.**  
-Animated intro, ambient particles, a floating music player, fluid Framer Motion transitions, and a live contact form — all in a single dark-themed, responsive site.
+### Full-Stack AI Engineer · B.Tech CSE (AI & ML)
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&style=flat-square)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white&style=flat-square)](https://vitejs.dev/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white&style=flat-square)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-EF008F?logo=framer&logoColor=white&style=flat-square)](https://www.framer.com/motion/)
-[![EmailJS](https://img.shields.io/badge/EmailJS-4-orange?style=flat-square)](https://www.emailjs.com/)
-[![Netlify](https://img.shields.io/badge/Deployed_on-Netlify-00C7B7?logo=netlify&logoColor=white&style=flat-square)](https://netlify.com)
-[![Live Site](https://img.shields.io/badge/Live_Site-riteshawadhiya.me-blueviolet?style=flat-square)](https://www.riteshawadhiya.me/)
+**A responsive portfolio for my work in full-stack engineering and practical AI.**
 
-🌐 **[View Live Site → riteshawadhiya.me](https://www.riteshawadhiya.me/)**
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-20C9B7?style=for-the-badge&logo=vercel&logoColor=white)](https://www.riteshawadhiya.me/)
+[![GitHub](https://img.shields.io/badge/GitHub-Riteshawadhiya9-171515?style=for-the-badge&logo=github)](https://github.com/Riteshawadhiya9)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/ritesh-awadhiya-ba97a23a2/)
+
+*Modern web experiences, useful AI tools and a little motion along the way.*
 
 </div>
 
 ---
 
-## 🖼️ Preview
+## Welcome
 
-| Section | Highlights |
-|---------|-----------|
-| **Home** | Typewriter role cycling · Gradient hero text · Floating avatar · Social links |
-| **About** | Profile photo · Bio · Quick stats card grid · CTA buttons |
-| **Skills** | Icon grid with brand colors · Hover lift animations |
-| **Projects** | Responsive 3-column card grid · Live demo & GitHub links |
-| **Contact** | EmailJS-powered form · Animated character · Real-time validation |
-| **Footer** | Social links & copyright |
+I’m **Ritesh Awadhiya**, a final-year B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning. I build full-stack applications and explore Generative AI, retrieval-augmented generation, agentic workflows and intelligent automation.
 
----
+This repository contains the source for my portfolio website. It brings together my profile, skills, selected projects and a portfolio assistant that answers questions about my work.
 
-## ✨ Features
+## Explore the portfolio
 
-- **Cinematic intro animation** — Full-screen entrance that gates the main content until complete
-- **Interactive particles background** — Ambient canvas-based particles on every section
-- **Custom cursor** — Replaces the default OS pointer with a stylised cursor
-- **Floating music player** — Fixed bottom-right player with play/pause (single tap) and next track (double tap), plus a mini progress bar
-- **Typewriter role cycling** — Smoothly types and deletes roles (MERN Stack Developer, Web Developer, Competitive Programmer…)
-- **Framer Motion animations** — Scroll-triggered entrance animations on all sections and cards
-- **Live contact form** — Powered by [EmailJS](https://www.emailjs.com/) with client-side validation; no backend required
-- **Fully responsive** — Mobile-first layout, adapts from 320 px to 4 K screens
-- **Overlay navigation menu** — Full-screen nav overlay toggled from the navbar
+| Area | What you’ll find |
+| --- | --- |
+| **Home** | Intro animation, rotating engineering roles, profile links and résumé access |
+| **About** | Education, focus areas and a professional introduction |
+| **Skills & Tools** | An 18-card overview of languages, frameworks and AI tools |
+| **Projects** | Six featured projects, technology badges, repository links and available demos |
+| **AI Assistant** | Questions about my education, skills, projects and public contact details |
+| **Contact** | An EmailJS form and links to my professional profiles |
 
----
+The site uses a dark navy palette with cyan and emerald accents, responsive cards, animated star layers and reduced-motion support. Project images load as visitors scroll.
 
-## 🛠️ Tech Stack
+## Featured projects
 
-| Layer | Technology |
-|-------|-----------|
-| UI Framework | React 19 |
-| Build Tool | Vite 7 |
-| Styling | Tailwind CSS 4 |
-| Animations | Framer Motion 12 |
-| Icons | React Icons 5 |
-| Email | EmailJS Browser 4 |
-| Routing | React Router DOM 7 |
-| Linting | ESLint 9 |
+<table>
+  <tr>
+    <td width="50%">
+      <a href="https://ventureos-26.vercel.app/"><img src="portfolio/src/assets/project-previews/ventureos.webp" alt="VentureOS portfolio preview" width="100%" /></a>
+      <strong><a href="https://ventureos-26.vercel.app/">VentureOS</a></strong><br />
+      A startup ecosystem with role-based dashboards, discovery, recruitment, secure document sharing and permission-aware AI retrieval.<br />
+      <sub>Next.js · TypeScript · Supabase · PostgreSQL</sub>
+    </td>
+    <td width="50%">
+      <a href="https://github.com/Riteshawadhiya9/VideoXtract----AI-Video-Assistant"><img src="portfolio/src/assets/project-previews/videoxtract.webp" alt="VideoXtract portfolio preview" width="100%" /></a>
+      <strong><a href="https://github.com/Riteshawadhiya9/VideoXtract----AI-Video-Assistant">VideoXtract</a></strong><br />
+      Turns video and audio into searchable knowledge with Whisper transcription, Mistral summaries and ChromaDB retrieval.<br />
+      <sub>Python · Streamlit · LangChain · Whisper · ChromaDB</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="https://redefine-gaming26.netlify.app/"><img src="portfolio/src/assets/project-previews/3d-gaming.webp" alt="3D Gaming Website portfolio preview" width="100%" /></a>
+      <strong><a href="https://redefine-gaming26.netlify.app/">3D Gaming Website</a></strong><br />
+      An animated gaming-themed experience with glowing visuals, responsive sections and a music player.<br />
+      <sub>React · Vite · Tailwind CSS</sub>
+    </td>
+    <td width="50%">
+      <a href="https://krishi-ai-aman.vercel.app/"><img src="portfolio/src/assets/project-previews/krishiai.webp" alt="KrishiAI portfolio preview" width="100%" /></a>
+      <strong><a href="https://krishi-ai-aman.vercel.app/">KrishiAI</a></strong><br />
+      An agriculture platform for crop disease guidance, local weather and farm inventory, with AI and voice features.<br />
+      <sub>React · Firebase · Gemini · Tailwind CSS</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="https://github.com/Riteshawadhiya9/Multi-Agent-Research-Assistant"><img src="portfolio/src/assets/project-previews/researchmind.webp" alt="ResearchMind portfolio preview" width="100%" /></a>
+      <strong><a href="https://github.com/Riteshawadhiya9/Multi-Agent-Research-Assistant">ResearchMind</a></strong><br />
+      A multi-agent research workflow that gathers sources, drafts structured reports and reviews report quality.<br />
+      <sub>Python · LangChain · LangGraph · Mistral · Tavily · Streamlit</sub>
+    </td>
+    <td width="50%">
+      <a href="https://github.com/Riteshawadhiya9/CortexAI"><img src="portfolio/src/assets/project-previews/cortexai.webp" alt="Cortex AI portfolio preview" width="100%" /></a>
+      <strong><a href="https://github.com/Riteshawadhiya9/CortexAI">Cortex AI</a></strong><br />
+      A responsive learning-platform frontend for notes, flashcards, quizzes, revision planning and knowledge visualization.<br />
+      <sub>Next.js · TypeScript · Tailwind CSS</sub>
+    </td>
+  </tr>
+</table>
 
----
+*Descriptions follow the portfolio and available repository documentation. Cortex AI is described as frontend functionality where backend work is unconfirmed.*
 
-## 📁 Project Structure
+## Website architecture
 
+```mermaid
+flowchart LR
+    Visitor[Visitor] --> Site[React portfolio]
+    Site --> Home[Home and profile]
+    Site --> Skills[Skills and tools]
+    Site --> Projects[Project cards and demos]
+    Site --> Contact[EmailJS contact form]
+    Site --> Chat[Portfolio assistant]
+    Chat --> API[Vercel /api/chat]
+    API --> Validate[Validate request and origin]
+    Validate --> Facts[Curated portfolio knowledge]
+    Facts --> Local[Local FAQ response]
+    Facts --> Optional[Optional configured AI provider]
+    Optional -->|available| Answer[Grounded response]
+    Optional -->|unavailable| Local
+    Local --> Answer
+    Answer --> Chat
 ```
-portfolio/
-├── public/
-│   └── Ritesh_Awadhiya.pdf        # Downloadable résumé
-├── src/
-│   ├── assets/                    # Images used across sections
-│   │   ├── avator.png             # Hero floating avatar
-│   │   ├── me.jpg                 # About section photo
-│   │   ├── astra.png              # Contact section character
-│   │   ├── Redefine.png           # Project thumbnail
-│   │   ├── Image_Editor.png
-│   │   ├── snake_game.png
-│   │   ├── Task_Organizer.png
-│   │   ├── Notes_project.png
-│   │   └── Code-Reviewer.png
-│   ├── components/
-│   │   ├── CustomCursor.jsx       # Custom mouse cursor
-│   │   ├── IntroAnimation.jsx     # Full-screen intro gate
-│   │   ├── MusicPlayer.jsx        # Floating audio player
-│   │   ├── Navbar.jsx             # Top navigation bar
-│   │   ├── OverlayMenu.jsx        # Full-screen overlay nav
-│   │   ├── ParticlesBackground.jsx# Canvas particle system
-│   │   └── icons/
-│   │       └── CustomSocialIcons.jsx # SVG social icons
-│   ├── data/
-│   │   └── songs.js               # Playlist (title, artist, url)
-│   ├── sections/
-│   │   ├── Home.jsx               # Hero / landing section
-│   │   ├── About.jsx              # Bio, photo, stats, CTAs
-│   │   ├── Skills.jsx             # Tech icon grid
-│   │   ├── Projects.jsx           # Project cards with links
-│   │   ├── Experience.jsx         # (reserved / hidden)
-│   │   ├── Testimonials.jsx       # (reserved / hidden)
-│   │   ├── Contact.jsx            # EmailJS contact form
-│   │   └── Footer.jsx             # Footer with social links
-│   ├── App.jsx                    # Root component & layout
-│   ├── index.css                  # Global styles
-│   └── main.jsx                   # React entry point
-├── .env                           # Environment variables (not committed)
-├── index.html
-├── vite.config.js
-└── package.json
+
+## Assistant request flow
+
+The assistant works in local FAQ mode by default. When an eligible provider is configured, the server can use selected public context for a grounded response. Provider errors fall back to local answers.
+
+- The browser posts to the same-origin `/api/chat` endpoint.
+- The server validates the origin and request, then retrieves relevant public facts.
+- Bounded session history helps resolve follow-up questions. Conversations are not stored in a database.
+- Provider configuration stays on the server. Unknown questions receive a safe answer.
+- Production uses the canonical portfolio origin. Preview accepts only explicitly configured HTTPS origins.
+
+```mermaid
+sequenceDiagram
+    actor Visitor
+    participant UI as Portfolio chat
+    participant API as /api/chat
+    participant KB as Curated FAQ
+    participant AI as Optional provider
+    Visitor->>UI: Ask about a project
+    UI->>API: Question and short session history
+    API->>API: Validate origin and request
+    API->>KB: Retrieve matching public facts
+    alt Local answer is sufficient
+        KB-->>API: Curated response
+    else Provider is enabled and eligible
+        API->>AI: Minimized question and selected context
+        alt Provider answers
+            AI-->>API: Grounded response
+        else Provider is unavailable
+            API->>KB: Use local fallback
+            KB-->>API: Curated response
+        end
+    end
+    API-->>UI: Answer and approved source links
+    UI-->>Visitor: Display response
 ```
 
----
+See the [assistant setup and security notes](portfolio/server/assistant/README.md) before changing server configuration. Never put provider keys in a `VITE_` variable or commit environment files.
 
-## 🚀 Getting Started
+## Built with
 
-### Prerequisites
+| Part | Tools |
+| --- | --- |
+| Frontend | React 19, Vite 7, Tailwind CSS 4 |
+| Motion and icons | Framer Motion, React Icons |
+| Contact form | EmailJS Browser |
+| Chat API | Node.js Vercel Function with a Vite development middleware |
+| Checks | Node.js test runner, ESLint |
+| Image delivery | Responsive WebP project and profile images |
+| Deployment | Vercel, with a Netlify function adapter also present |
 
-- **Node.js** ≥ 18
-- **npm** ≥ 9
+## Run locally
 
-### 1. Clone the repository
+**Requirements:** Node.js 20.19+ or 22.12+, and npm.
 
 ```bash
 git clone https://github.com/Riteshawadhiya9/Portfolio.git
 cd Portfolio/portfolio
-```
-
-### 2. Install dependencies
-
-```bash
 npm install
+npm run dev
 ```
 
-### 3. Configure environment variables
+Open [http://localhost:5173](http://localhost:5173/).
 
-Create a `.env` file in the project root (see [EmailJS setup](#-emailjs-setup) below):
+The portfolio and local assistant work without AI provider keys. To configure the contact form, create a private `.env` in `portfolio/` with your EmailJS values:
 
-```env
+```dotenv
 VITE_SERVICE_ID=your_emailjs_service_id
 VITE_TEMPLATE_ID=your_emailjs_template_id
 VITE_PUBLIC_KEY=your_emailjs_public_key
 ```
 
-> ⚠️ Never commit your `.env` file. It is already listed in `.gitignore`.
+For local assistant configuration, use `portfolio/server/.env` and its [example file](portfolio/server/.env.example). Do not commit either environment file. External AI is opt-in.
 
-### 4. Start the development server
+## Project map
 
-```bash
-npm run dev
+```text
+Portfolio/
+├── README.md                       # This project guide
+└── portfolio/
+    ├── api/chat.mjs                # Vercel chat function entry
+    ├── server/assistant/           # FAQ, retrieval, provider and API logic
+    ├── public/                     # Static files and résumé
+    ├── src/
+    │   ├── assets/                 # Profile and project imagery
+    │   ├── components/             # Navigation, chat, motion and player
+    │   ├── data/
+    │   │   └── portfolioData.mjs   # Shared profile and project card data
+    │   └── sections/               # Home, About, Skills, Projects and Contact
+    ├── netlify/                    # Netlify chat function adapter
+    ├── vercel.json                 # Vercel build and function settings
+    └── package.json                # Scripts and dependencies
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+## Useful commands
 
----
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite with hot reload and local chat middleware |
+| `npm test` | Run assistant tests with mocked provider requests |
+| `npm run lint` | Check the source with ESLint |
+| `npm run build` | Create the production bundle in `dist/` |
+| `npm run preview` | Serve the built frontend locally |
 
-## 📧 EmailJS Setup
+## Update project details
 
-The contact form sends emails directly from the browser using [EmailJS](https://www.emailjs.com/) — no server required.
+Project card titles, descriptions, badges, GitHub URLs and live demos are in `src/data/portfolioData.mjs`. Update this file to change card content and links. Project preview images are in `src/assets/project-previews/`.
 
-1. Create a free account at [emailjs.com](https://www.emailjs.com/)
-2. Add an **Email Service** (Gmail, Outlook, etc.) and copy the **Service ID**
-3. Create an **Email Template** and copy the **Template ID**
-   - Template variables used: `{{form_name}}`, `{{email}}`, `{{service}}`, `{{idea}}`
-4. Copy your **Public Key** from the account dashboard
-5. Paste all three values into your `.env` file as shown above
+Assistant profile facts are maintained in `server/assistant/knowledge.mjs` and project-specific details in `server/assistant/projectDetails.mjs`. Keep claims factual and label technical inferences clearly.
 
----
+## Find me
 
-## 🎵 Music Player
-
-The floating player in the bottom-right corner reads its playlist from `src/data/songs.js`.
-
-```js
-// src/data/songs.js
-export const SONGS = [
-  {
-    title: "Song Title",
-    artist: "Artist Name",
-    url: "https://link-to-audio-file.mp3",
-  },
-  // add more tracks...
-];
-```
-
-**Controls:**
-| Action | Result |
-|--------|--------|
-| Single tap | Play / Pause |
-| Double tap | Skip to next track |
-
-The player auto-advances to the next track when a song ends.
-
----
-
-## 🎨 Customization Guide
-
-| What to change | Where |
-|----------------|-------|
-| Personal bio & stats | `src/sections/About.jsx` |
-| Hero name, roles & social links | `src/sections/Home.jsx` |
-| Projects (title, description, tech, links) | `src/sections/Projects.jsx` → `projectsData` array |
-| Skills / tech icons | `src/sections/Skills.jsx` → `skills` array |
-| Contact form fields | `src/sections/Contact.jsx` |
-| Navigation links | `src/components/Navbar.jsx` & `src/components/OverlayMenu.jsx` |
-| Music playlist | `src/data/songs.js` |
-| Particle density & behaviour | `src/components/ParticlesBackground.jsx` |
-| Intro animation timing | `src/components/IntroAnimation.jsx` |
-| Cursor style | `src/components/CustomCursor.jsx` |
-| Global colours / fonts | `src/index.css` |
-| Résumé / CV file | Replace `public/Ritesh_Awadhiya.pdf` |
-| Avatar & profile photos | Replace files in `src/assets/` and update imports |
-
----
-
-## 📦 Available Scripts
-
-| Script | Description |
-|--------|-------------|
-| `npm run dev` | Start the Vite dev server with HMR |
-| `npm run build` | Build the production bundle to `dist/` |
-| `npm run preview` | Locally preview the production build |
-| `npm run lint` | Run ESLint across the codebase |
-
----
-
-## 🌐 Deployment
-
-This is a fully static site after `npm run build`. Deploy the generated `dist/` folder to any static host.
-
-> 🚀 **Live at [riteshawadhiya.me](https://www.riteshawadhiya.me/)**
-
-### Netlify (recommended)
-
-```bash
-npm run build
-# Drag and drop the dist/ folder at app.netlify.com/drop
-```
-
-Or connect your GitHub repo to Netlify for automatic deployments on every push.
-
-### Vercel
-
-```bash
-npm i -g vercel
-vercel --prod
-```
-
-### GitHub Pages
-
-```bash
-npm run build
-# Push the dist/ contents to the gh-pages branch
-```
-
-> 💡 Remember to set your environment variables in the hosting platform's dashboard — they are not included in the build output.
-
----
-
-## 🗂️ Featured Projects
-
-| Project | Stack | Links |
-|---------|-------|-------|
-| **3D Gaming Website** | React · Three.js · GSAP · Framer Motion · Tailwind | [GitHub](https://github.com/Riteshawadhiya9/3D_Gaming_Website) · [Live](https://redefine-gaming26.netlify.app/) |
-| **AI Code Reviewer** | React · Node.js · Express · Gemini API | [GitHub](https://github.com/Riteshawadhiya9/Code_Reviewer) |
-| **Image Editor** | HTML · CSS · JavaScript | [GitHub](https://github.com/Riteshawadhiya9/Image-Editor) · [Live](https://image-editor26.netlify.app/) |
-| **Snake Game** | HTML · CSS · JavaScript | [GitHub](https://github.com/Riteshawadhiya9/Snake_Game) · [Live](https://snakeio26.netlify.app/) |
-| **Notes App** | React · Vite · Tailwind CSS | [GitHub](https://github.com/Riteshawadhiya9/Notes_Project) · [Live](https://notes-project-43.vercel.app/) |
-
----
-
-## 📬 Contact
-
-| Platform | Link |
-|----------|------|
-| GitHub | [@Riteshawadhiya9](https://github.com/Riteshawadhiya9) |
-| Portfolio | [riteshawadhiya.me](https://www.riteshawadhiya.me/) |
-| Codolio | [codolio.com/profile/Riteshawadhiya](https://codolio.com/profile/Riteshawadhiya) |
-
-Or use the **Contact** form on the live site to send a message directly.
-
----
-
-## 📄 License
-
-This project is not currently under an open-source license.  
-Feel free to use it as inspiration — but please don't publish it as your own work without permission.
-
----
+- **Portfolio:** [riteshawadhiya.me](https://www.riteshawadhiya.me/)
+- **GitHub:** [@Riteshawadhiya9](https://github.com/Riteshawadhiya9)
+- **LinkedIn:** [Ritesh Awadhiya](https://www.linkedin.com/in/ritesh-awadhiya-ba97a23a2/)
+- **Email:** [ritesh26.dev@gmail.com](mailto:ritesh26.dev@gmail.com)
+- **Codolio:** [codolio.com/profile/Riteshawadhiya](https://codolio.com/profile/Riteshawadhiya)
 
 <div align="center">
-  Made with ❤️ by <strong>Ritesh Awadhiya</strong>
+
+---
+
+**Thanks for visiting.**
+*Made with care by Ritesh Awadhiya.*
+
 </div>

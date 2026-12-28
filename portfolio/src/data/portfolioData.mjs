@@ -16,7 +16,10 @@ export const portfolioProjects = [
     title: "VentureOS",
     description: "A full-stack startup ecosystem connecting founders, investors, mentors and talent. It includes role-based dashboards, startup discovery, recruitment workflows, secure document sharing and permission-aware AI knowledge retrieval.",
     technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-    links: { github: "https://github.com/Riteshawadhiya9/VentureOS" },
+    links: {
+      github: "https://github.com/Riteshawadhiya9/VentureOS",
+      live: "https://ventureos-26.vercel.app/",
+    },
   },
   {
     id: "videoxtract",
